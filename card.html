@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Card Payment | Legacy Spicy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  font-family: 'Poppins', Arial, sans-serif;
+  color: #102A43;
+  background: #EFF6FF;
+  --surface: rgba(255,255,255,0.9);
+  --border: rgba(255,255,255,0.8);
+  --shadow: 0 18px 40px rgba(15, 23, 43, 0.08);
+  --accent: #2563EB;
+  --warn: #F97316;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Poppins', Arial, sans-serif;
+  background: linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 55%, #FEFBFF 100%);
+  color: #102A43;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.16), transparent 22%),
+              radial-gradient(circle at 85% 12%, rgba(249, 115, 22, 0.14), transparent 18%),
+              radial-gradient(circle at 50% 90%, rgba(34, 197, 94, 0.1), transparent 28%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.page-wrap {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 0 0 40px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 28px;
+  margin-top: 20px;
+  border-radius: 24px;
+  background: #000;
+  color: #fff;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.22);
+}
+
+header .logo {
+  font-size: 1.6rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+header .logo span:first-child { color: #fff; }
+header .logo span:last-child { color: var(--warn); }
+
+.header-btn {
+  padding: 12px 24px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: #0F172A;
+  background: #F8FAFC;
+  font-weight: 700;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.header-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px rgba(37, 99, 235, 0.08);
+  background: #E2E8F0;
+}
+
+.payment-box {
+  max-width: 520px;
+  margin: 28px auto 0;
+  padding: 32px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(16px);
+  text-align: center;
+}
+
+.payment-box h3 {
+  color: var(--warn);
+  margin-bottom: 10px;
+}
+
+.payment-box input {
+  width: 100%;
+  padding: 14px 16px;
+  margin: 10px 0;
+  border-radius: 18px;
+  border: 1px solid rgba(15, 23, 43, 0.12);
+  font-size: 16px;
+  background: rgba(255,255,255,0.95);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.payment-box input:focus {
+  outline: none;
+  border-color: var(--warn);
+  box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.12);
+}
+
+.payment-box input.valid {
+  border: 2px solid #28a745;
+  background-color: #f8fff9;
+}
+
+.payment-box input.invalid {
+  border: 2px solid #dc3545;
+  background-color: #fff5f5;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 18px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.25s ease, filter 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pay-btn {
+  background: #000;
+  color: #fff;
+}
+
+.pay-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: 0 18px 32px rgba(0, 0, 0, 0.18);
+}
+
+.cancel-btn {
+  background: var(--warn);
+  color: #fff;
+}
+
+.cancel-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: 0 18px 32px rgba(249, 115, 22, 0.22);
+}
+
+footer {
+  max-width: 1120px;
+  margin: 32px auto 0;
+  padding: 18px 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  color: #334155;
+}
+
+@media (max-width: 760px) {
+  .page-wrap, .payment-box, footer { width: calc(100% - 24px); margin-left: auto; margin-right: auto; }
+  .header-btn { padding: 12px 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page-wrap">
+  <header>
+    <div class="logo"><span>Legacy</span><span>Spicy</span></div>
+    <a href="checkout.html" class="header-btn">Back to Checkout</a>
+  </header>
+
+  <div class="payment-box">
+
+  <h3>Enter Card Details</h3>
+
+  <input type="text" id="card-number" placeholder="Card Number (12-16 digits)" maxlength="16" oninput="this.value=this.value.replace(/\D/g,''); validateCardNumber()">
+  <input type="text" id="card-name" placeholder="Name on Card">
+  <input type="month" id="card-expiry">
+
+  <input type="text" id="card-cvv" placeholder="CVV" maxlength="3" oninput="this.value=this.value.replace(/\D/g,'')">
+  <input type="text" id="amount" placeholder="Amount ₹" readonly>
+
+  <button class="pay-btn" onclick="payCard()">Pay Now</button>
+  <button class="cancel-btn" onclick="cancelPayment()">Cancel</button>
+
+</div>
+
+<footer>
+  North Indian Food • South Indian • Dessert • Fast Food
+</footer>
+</div>
+
+<script>
+const API_URL = "/api";
+
+window.onload = async function(){
+  // Get order info from sessionStorage (set in checkout.html)
+  const totalAmount = sessionStorage.getItem('totalAmount');
+  const orderId = sessionStorage.getItem('orderId');
+
+  if(!totalAmount || !orderId){
+    alert("Invalid payment session. Please try checkout again.");
+    window.location.href = "checkout.html";
+    return;
+  }
+
+  const amountField = document.getElementById("amount");
+  amountField.value = `₹${totalAmount}`;
+}
+
+function validateCardNumber(){
+  const cardNumber = document.getElementById('card-number');
+  const length = cardNumber.value.length;
+  
+  // Remove any existing validation classes
+  cardNumber.classList.remove('valid', 'invalid');
+  
+  if(length === 0){
+    return; // No validation for empty field
+  }
+  
+  if(length >= 12 && length <= 16){
+    cardNumber.classList.add('valid');
+  } else {
+    cardNumber.classList.add('invalid');
+  }
+}
+
+async function payCard(){
+  const number = document.getElementById('card-number').value.trim();
+  const name = document.getElementById('card-name').value.trim();
+  const expiry = document.getElementById('card-expiry').value.trim();
+  const cvv = document.getElementById('card-cvv').value.trim();
+  const amount = document.getElementById('amount').value;
+
+  if(!number || !name || !expiry || !cvv){
+    alert("Please fill all fields!");
+    return;
+  }
+
+  // Validate card number length (12-16 digits)
+  if(number.length < 12 || number.length > 16){
+    alert("Card number must be between 12 to 16 digits!");
+    return;
+  }
+
+  if(cvv.length !== 3){
+    alert("CVV must be 3 digits!");
+    return;
+  }
+
+  // Get order info from sessionStorage
+  const orderId = sessionStorage.getItem('orderId');
+  const orderNumber = sessionStorage.getItem('orderNumber');
+
+  const guestOrder = !sessionStorage.getItem('userEmail') || (orderId && orderId.startsWith('guest-'));
+
+  if(guestOrder){
+    showToast(`Payment of ${amount} successful! ✅`);
+
+    const phoneNumber = "918867792569";
+    const message = encodeURIComponent(
+      `Hi 👋 I've completed the card payment of ${amount} for *Legacy Spicy*. Order ID: ${orderNumber} 📸`
+    );
+    window.open(`https://wa.me/${phoneNumber}?text=${message}`, "_blank");
+
+    setTimeout(() => {
+      const cleanAmount = amount.replace('₹', '').trim();
+      window.location.href = `rating.html?orderId=${orderId}&amount=${cleanAmount}&orderNumber=${orderNumber}`;
+    }, 1500);
+    return;
+  }
+
+  try {
+    // Update order payment status to completed
+    const response = await fetch(`${API_URL}/orders/${orderId}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({ 
+        payment_status: 'completed',
+        order_status: 'confirmed'
+      })
+    });
+
+    if(response.ok){
+      const email = sessionStorage.getItem('userEmail') || '';
+      if(email){
+        const pendingKey = `pendingOrderSummary_${email}`;
+        const lastKey = `lastOrderSummary_${email}`;
+        const pendingSummary = localStorage.getItem(pendingKey);
+        if(pendingSummary){
+          localStorage.setItem(lastKey, pendingSummary);
+          localStorage.removeItem(pendingKey);
+        }
+        localStorage.setItem(`pendingRating_${email}`, JSON.stringify({orderId, orderNumber, totalAmount: amount}));
+      }
+      showToast(`Payment of ${amount} successful! ✅`);
+
+      // 🔹 WhatsApp redirect
+      const phoneNumber = "918867792569";
+      const message = encodeURIComponent(
+        `Hi 👋 I've completed the card payment of ${amount} for *Legacy Spicy*. Order ID: ${orderNumber} 📸`
+      );
+
+      window.open(`https://wa.me/${phoneNumber}?text=${message}`, "_blank");
+
+      // Redirect to rating page
+      setTimeout(() => {
+        const cleanAmount = amount.replace('₹', '').trim();
+        window.location.href = `rating.html?orderId=${orderId}&amount=${cleanAmount}&orderNumber=${orderNumber}`;
+      }, 1500);
+    } else {
+      alert("Failed to process payment. Please try again.");
+    }
+  } catch (error) {
+    console.error('Error processing payment:', error);
+    alert("Error: " + error.message);
+  }
+}
+
+function showToast(message){
+  const toast = document.createElement('div');
+  toast.style.cssText = `position:fixed;bottom:20px;right:20px;padding:14px 18px;background:#111;color:#fff;border-radius:10px;z-index:9999;`;
+  toast.textContent = message;
+  document.body.appendChild(toast);
+  setTimeout(()=>toast.remove(), 3000);
+}
+
+async function clearCart(){
+  try {
+    await fetch(`${API_URL}/cart`, {
+      method: 'DELETE',
+      credentials: 'include'
+    });
+  } catch (error) {
+    console.error('Error clearing cart:', error);
+  }
+}
+
+function cancelPayment(){
+  if(confirm("Cancel payment? Order will be marked as failed.")){
+    const orderId = sessionStorage.getItem('orderId');
+    
+    // Mark order as failed
+    fetch(`${API_URL}/orders/${orderId}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({ 
+        payment_status: 'failed',
+        order_status: 'cancelled'
+      })
+    }).then(() => {
+      // Clear sessionStorage
+      sessionStorage.removeItem('orderId');
+      sessionStorage.removeItem('orderNumber');
+      sessionStorage.removeItem('totalAmount');
+      window.location.href = "checkout.html";
+    }).catch(error => {
+      console.error('Error:', error);
+      window.location.href = "checkout.html";
+    });
+  }
+}
+
+function showToast(message) {
+  const toast = document.createElement('div');
+  toast.style.cssText = `
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #27ae60;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    animation: slideIn 0.3s ease;
+    z-index: 1000;
+    font-weight: bold;
+  `;
+  toast.innerHTML = message;
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 3000);
+}
+</script>
+
+</body>
+</html>

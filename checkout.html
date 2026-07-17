@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Checkout | Legacy Spicy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+
+<script>
+  // Redirect from file:// to localhost:5000
+  if (window.location.protocol === 'file:') {
+    window.location.href = 'http://localhost:5000/checkout';
+  }
+</script>
+
+<style>
+:root {
+  font-family: 'Poppins', Arial, sans-serif;
+  color: #102A43;
+  background: #EFF6FF;
+  --surface: rgba(255,255,255,0.88);
+  --surface-strong: rgba(255,255,255,0.96);
+  --border: rgba(255,255,255,0.9);
+  --shadow: 0 18px 40px rgba(15, 23, 43, 0.08);
+  --accent: #2563EB;
+  --accent-soft: #DbeAFE;
+  --warn: #F97316;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Poppins', Arial, sans-serif;
+  background: linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 55%, #FEFBFF 100%);
+  color: #102A43;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.16), transparent 22%),
+              radial-gradient(circle at 85% 12%, rgba(249, 115, 22, 0.14), transparent 18%),
+              radial-gradient(circle at 50% 90%, rgba(34, 197, 94, 0.1), transparent 28%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 28px;
+  margin-top: 20px;
+  border-radius: 24px;
+  background: #000;
+  color: #fff;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.22);
+}
+
+.page-wrap {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+header .logo {
+  font-size: 1.6rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+header .logo span:first-child {
+  color: #fff;
+}
+
+header .logo span:last-child {
+  color: #F97316;
+}
+
+header a {
+  padding: 12px 24px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: #0F172A;
+  background: #F8FAFC;
+  font-weight: 700;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+header a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px rgba(37, 99, 235, 0.08);
+  background: #E2E8F0;
+}
+
+header .logo {
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+header .logo span {
+  color: var(--warn);
+}
+
+header a {
+  padding: 12px 18px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: #102A43;
+  background: rgba(255,255,255,0.9);
+  border: 1px solid rgba(37, 99, 235, 0.16);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+header a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px rgba(37, 99, 235, 0.08);
+  background: var(--accent-soft);
+}
+
+.checkout-box {
+  max-width: 620px;
+  background: var(--surface);
+  margin: 24px auto 40px;
+  padding: 32px;
+  border-radius: 28px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(16px);
+}
+
+.checkout-box h3 {
+  margin-bottom: 18px;
+  color: var(--warn);
+  letter-spacing: 0.02em;
+}
+
+label {
+  font-weight: 600;
+  display: block;
+  margin: 16px 0 8px;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(15, 23, 43, 0.12);
+  font-size: 15px;
+  background: rgba(255,255,255,0.92);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+#paymentInfo {
+  margin-top: 12px;
+  padding: 14px;
+  background: rgba(255,255,255,0.85);
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 43, 0.08);
+  display: none;
+  font-size: 0.95rem;
+  color: #334155;
+}
+
+.summary {
+  margin-top: 26px;
+  padding: 24px;
+  background: rgba(255,255,255,0.92);
+  border-radius: 22px;
+  border: 1px solid rgba(15, 23, 43, 0.08);
+}
+
+.summary p {
+  margin: 10px 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.summary hr {
+  border: none;
+  border-top: 1px solid rgba(15, 23, 43, 0.08);
+  margin: 18px 0;
+}
+
+button {
+  width: 100%;
+  margin-top: 22px;
+  padding: 15px 0;
+  border: none;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #2563EB, #38BDF8);
+  color: white;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.25s ease, filter 0.25s ease, box-shadow 0.25s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: 0 18px 32px rgba(37, 99, 235, 0.18);
+}
+
+footer {
+  max-width: 1120px;
+  margin: 0 auto 30px;
+  padding: 18px 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  color: #334155;
+}
+
+@media (max-width: 660px) {
+  header, .checkout-box, footer {
+    width: calc(100% - 24px);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}
+</style>
+</head>
+
+<body onload="initCheckout()">
+
+<div class="page-wrap">
+  <header>
+    <div class="logo">
+      <span style="color:white;">Legacy</span>
+      <span style="color:#f97316;">Spicy</span>
+    </div>
+    <a href="cart.html">Back</a>
+  </header>
+
+  <div class="checkout-box">
+
+  <h3>Delivery Details</h3>
+
+  <label>Full Name</label>
+  <input type="text" id="name" placeholder="Enter full name">
+
+  <label>Phone Number</label>
+  <input type="number" id="phone" placeholder="10-digit number"
+         oninput="if(this.value.length>10)this.value=this.value.slice(0,10)">
+
+  <label>Delivery Address</label>
+  <textarea id="address" rows="3"></textarea>
+
+  <h3>Payment Method</h3>
+
+  <!-- ✅ DROPDOWN PAYMENT -->
+  <select id="payment" onchange="updatePaymentDisplay()">
+    <option value="">-- Select Payment Method --</option>
+    <option value="cod">💰 Cash on Delivery</option>
+    <option value="upi">📱 UPI Payment</option>
+    <option value="card">💳 Card Payment</option>
+  </select>
+  
+  <div id="paymentInfo" style="margin-top:10px; padding:10px; background:#f0f0f0; border-radius:5px; display:none; font-size:13px; color:#666;">
+  </div>
+
+  <div class="summary">
+    <p id="subtotal">Subtotal: ₹0</p>
+    <p id="delivery">Delivery: ₹0</p>
+    <hr>
+    <p id="total">Total: ₹0</p>
+  </div>
+
+  <button onclick="placeOrder()">Place Order</button>
+</div>
+
+<footer>
+North Indian Food • South Indian • Dessert • Fast Food
+</footer>
+</div>
+
+<script>
+const API_URL = "/api";
+let cart = [];
+
+async function initCheckout() {
+  await loadCheckout();
+}
+
+async function loadCheckout(){
+  try {
+    const response = await fetch(`${API_URL}/cart`, {
+      method: 'GET',
+      credentials: 'include'
+    });
+
+    if(response.ok){
+      const data = await response.json();
+      cart = data.items || [];
+    } else {
+      alert("Unable to load cart. Please login.");
+      window.location.href="login.html";
+      return;
+    }
+  } catch (error) {
+    console.error('Error loading cart:', error);
+    alert("Error loading cart.");
+    window.location.href="index.html";
+    return;
+  }
+
+  if(cart.length === 0){
+    alert("Your cart is empty! Please add items before checkout.");
+    window.location.href="index.html";
+    return;
+  }
+
+  let subtotal = cart.reduce((sum,item)=>{
+    return sum + (Number(item.price) * Number(item.quantity || 1));
+  },0);
+
+  let delivery = subtotal < 499 ? 99 : 0;
+  let total = subtotal + delivery;
+
+  document.getElementById("subtotal").innerText = "Subtotal: ₹"+subtotal;
+  document.getElementById("delivery").innerText =
+    delivery === 0 ? "Delivery: FREE" : "Delivery: ₹99";
+  document.getElementById("total").innerText = "Total: ₹"+total;
+}
+
+async function placeOrder(){
+  let name = document.getElementById("name").value.trim();
+  let phone = document.getElementById("phone").value.trim();
+  let address = document.getElementById("address").value.trim();
+  let payment = document.getElementById("payment").value;
+
+  if(!name || !phone || !address || !payment){
+    alert("Please fill all details!");
+    return;
+  }
+
+  // Validate payment method
+  const validPaymentMethods = ['cod', 'upi', 'card'];
+  if (!validPaymentMethods.includes(payment)) {
+    alert("Invalid payment method selected!");
+    return;
+  }
+
+  // Validate phone number
+  if (phone.length !== 10 || isNaN(phone)) {
+    alert("Phone number must be 10 digits!");
+    return;
+  }
+
+  // Check if cart is not empty
+  if (!cart || cart.length === 0) {
+    alert("Your cart is empty! Please add items before checkout.");
+    window.location.href = "index.html";
+    return;
+  }
+
+  // Calculate total
+  let subtotal = cart.reduce((sum,item)=>{
+    return sum + (Number(item.price) * Number(item.quantity || 1));
+  },0);
+  let delivery = subtotal < 499 ? 99 : 0;
+  let total = subtotal + delivery;
+
+  try {
+    const deliveryOption = localStorage.getItem('selectedDeliveryOption') || 'restaurant';
+    // Create order for logged-in user
+    const response = await fetch(`${API_URL}/order`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({
+        name: name,
+        phone: phone,
+        address: address,
+        payment: payment,
+        cart: cart,
+        subtotal: subtotal,
+        delivery: delivery,
+        total: total,
+        delivery_option: deliveryOption,
+        order_source: deliveryOption
+      })
+    });
+
+    if(response.ok){
+      const data = await response.json();
+      const orderId = data.order.id;
+      const orderNumber = data.order.order_number;
+
+      // Store order details in sessionStorage temporarily for payment pages
+      sessionStorage.setItem('orderNumber', orderNumber);
+      sessionStorage.setItem('orderId', orderId);
+      sessionStorage.setItem('totalAmount', total);
+
+      // Clear the cart on the server
+      await fetch(`${API_URL}/cart`, {
+        method: 'DELETE',
+        credentials: 'include'
+      }).catch(err => console.error('Error clearing cart:', err));
+
+      if(payment === "upi"){
+        window.location.href = "upi.html";
+      }
+      else if(payment === "card"){
+        window.location.href = "card.html";
+      }
+      else {
+        // COD - direct to rating page
+        window.location.href = `rating.html?orderId=${orderId}&amount=${total}&orderNumber=${orderNumber}`;
+      }
+    } else {
+      let errorMessage = "Failed to place order";
+      try {
+        const errorData = await response.json();
+        errorMessage = errorData.error || errorMessage;
+      } catch (e) {
+        // If response is not JSON (e.g., HTML error page), use status text
+        errorMessage = response.statusText || `HTTP ${response.status}`;
+      }
+      alert("❌ " + errorMessage);
+    }
+  } catch (error) {
+    console.error('Error placing order:', error);
+    alert("❌ Error: " + error.message);
+  }
+}
+
+function updatePaymentDisplay(){
+  const payment = document.getElementById("payment").value;
+  const infoDiv = document.getElementById("paymentInfo");
+  
+  if(!payment){
+    infoDiv.style.display = 'none';
+    return;
+  }
+  
+  infoDiv.style.display = 'block';
+  
+  const paymentInfo = {
+    'cod': '✅ You can pay with cash when your order arrives.',
+    'upi': '📱 You will be redirected to UPI payment gateway.',
+    'card': '💳 You will enter your card details on the next page.'
+  };
+  
+  infoDiv.textContent = paymentInfo[payment] || '';
+}
+</script>
+
+</body>
+</html>

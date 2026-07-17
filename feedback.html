@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Feedback | Legacy Spicy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+
+<script>
+  // Redirect from file:// to localhost:5000
+  if (window.location.protocol === 'file:') {
+    window.location.href = 'http://localhost:5000/feedback';
+  }
+</script>
+
+<style>
+:root{
+  --bg:#f5f5f5;
+  --surface:#ffffff;
+  --primary:#2c2c54;
+  --accent:#f97316;
+  --text:#111827;
+  --muted:#6b7280;
+  --border:#e5e7eb;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+  background: radial-gradient(circle at top, rgba(255,255,255,0.05), transparent 35%),
+              linear-gradient(135deg, rgba(44,44,84,0.8), rgba(118,75,162,0.8));
+}
+
+/* Video Background */
+#bgVideo{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-2;
+  filter:brightness(0.7) saturate(1.1);
+}
+
+#bgVideo::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:rgba(10, 10, 20, 0.25);
+}
+
+.page-container{
+  width:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  padding:20px;
+}
+
+.feedback-box{
+  width:420px;
+  padding:36px 34px;
+  background: rgba(255,255,255,0.16);
+  border: 1px solid rgba(255,255,255,0.35);
+  border-radius:24px;
+  box-shadow:0 18px 45px rgba(0,0,0,0.15);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  animation:popIn 0.8s ease forwards;
+  transform:translateY(20px);
+  max-height:90vh;
+  overflow-y:auto;
+}
+
+h2{
+  text-align:center;
+  color:var(--primary);
+  margin-bottom:12px;
+  font-size:26px;
+}
+
+p{
+  text-align:center;
+  color:#555;
+  margin-bottom:22px;
+  font-size:15px;
+}
+
+.feedback-text{
+  text-align:center;
+  margin-bottom:0;
+  font-size:26px;
+  font-weight:700;
+  color:var(--primary);
+}
+
+.feedback-text span{
+  display:inline-block;
+  opacity:0;
+  color:var(--accent);
+  animation:
+    letterAppear 0.35s ease forwards,
+    softBounce 1.8s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.1s), 1.2s;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(40px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes letterAppear{
+  from{opacity:0; transform:translateY(14px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes softBounce{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-4px);}
+}
+
+.input-group{
+  margin-bottom:16px;
+}
+
+.input-group label{
+  display:block;
+  margin-bottom:8px;
+  font-size:0.9rem;
+  color:var(--muted);
+}
+
+.input-group input,
+.input-group textarea{
+  width:100%;
+  padding:15px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.6);
+  background: rgba(255,255,255,0.72);
+  font-size:15px;
+}
+
+textarea{
+  resize:none;
+  min-height:100px;
+}
+
+.input-group input:focus,
+.input-group textarea:focus{
+  outline: none;
+  border-color: rgba(118,75,162,0.7);
+  box-shadow: 0 0 0 3px rgba(118,75,162,0.12);
+}
+
+.rating-group{
+  margin:16px 0;
+}
+
+.rating-group p{
+  font-size:0.9rem;
+  color:var(--muted);
+  margin-bottom:10px;
+}
+
+.rating-options{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.rating-options label{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 14px;
+  border-radius:6px;
+  border:1px solid var(--border);
+  cursor:pointer;
+  transition:all 0.2s ease;
+  font-size:0.9rem;
+  color:var(--text);
+  background:#f8fafc;
+}
+
+.rating-options label:hover{
+  border-color:var(--accent);
+  background:#fff7ed;
+}
+
+.rating-options input{
+  accent-color:var(--accent);
+}
+
+button{
+  width:100%;
+  padding:15px;
+  margin-top:12px;
+  background:var(--primary);
+  color:#ffffff;
+  border:none;
+  border-radius:6px;
+  font-size:17px;
+  cursor:pointer;
+  transition:all 0.3s ease;
+}
+
+button:hover{
+  background:#1e1e3f;
+  transform:translateY(-1px);
+}
+
+.back-link{
+  display:block;
+  text-align:center;
+  margin-top:18px;
+  font-size:15px;
+  color:var(--primary);
+  text-decoration:none;
+  font-weight:bold;
+}
+
+.back-link:hover{
+  color:var(--accent);
+  text-decoration:underline;
+}
+
+</style>
+</head>
+
+<body>
+
+<video autoplay muted loop id="bgVideo">
+    <source src="recipy.mp4.mp4#t=0.5" type="video/mp4">
+    Your browser does not support HTML5 video.
+</video>
+
+<div class="page-container">
+  <div class="feedback-box">
+
+    <h2 class="feedback-text">
+      <span style="--i:1">F</span>
+      <span style="--i:2">E</span>
+      <span style="--i:3">E</span>
+      <span style="--i:4">D</span>
+      <span style="--i:5">B</span>
+      <span style="--i:6">A</span>
+      <span style="--i:7">C</span>
+      <span style="--i:8">K</span>
+    </h2>
+    <p>Share your valuable feedback with us</p>
+
+    <div class="input-group">
+      <label>Name</label>
+      <input type="text" id="name" placeholder="Enter your name">
+    </div>
+
+    <div class="input-group">
+      <label>Email</label>
+      <input type="email" id="email" placeholder="Enter your email">
+    </div>
+
+    <div class="rating-group">
+      <p>How was your experience?</p>
+      <div class="rating-options">
+        <label><input type="radio" name="rating" value="excellent"> Excellent</label>
+        <label><input type="radio" name="rating" value="good"> Good</label>
+        <label><input type="radio" name="rating" value="average"> Average</label>
+        <label><input type="radio" name="rating" value="poor"> Poor</label>
+      </div>
+    </div>
+
+    <div class="input-group">
+      <label>Comments (Optional)</label>
+      <textarea id="comment" placeholder="Write your comments..."></textarea>
+    </div>
+
+    <button onclick="submitFeedback()">Submit Feedback</button>
+
+    <a href="index.html" class="back-link">Back</a>
+
+  </div>
+</div>
+
+<script>
+async function submitFeedback(){
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const rating = document.querySelector('input[name="rating"]:checked')?.value;
+  const comment = document.getElementById("comment").value.trim();
+
+  if(name === "" || email === ""){
+    alert("Please enter name and email");
+    return;
+  }
+  
+  if(!rating){
+    alert("Please select a rating");
+    return;
+  }
+
+  try {
+    const response = await fetch('/api/feedback', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: name,
+        email: email,
+        rating: rating,
+        feedback: comment,
+        order_number: ''
+      })
+    });
+
+    const data = await response.json();
+    if(response.ok){
+      alert("Thank you for your feedback!");
+      window.location.href = "index.html";
+    } else {
+      alert(data.error || "Failed to submit feedback");
+    }
+  } catch(error){
+    console.error('Error:', error);
+    alert("Error submitting feedback");
+  }
+}
+</script>
+
+</body>
+</html>

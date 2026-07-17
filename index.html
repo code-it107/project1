@@ -1,0 +1,2703 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foodopia | Legacy Spicy</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<script>
+  // Redirect from file:// to localhost:5000
+  if (window.location.protocol === 'file:') {
+    window.location.href = 'http://localhost:5000/';
+  }
+</script>
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  margin:0;
+  background: white;
+}
+
+/* HEADER */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 20px;
+  background:#000000;
+  color:white;
+}
+
+.header-actions{
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+
+.login-btn{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 14px;
+  border:none;
+  background:#2563eb;
+  color:white;
+  border-radius:999px;
+  font-size:14px;
+  cursor:pointer;
+}
+
+.order-summary-btn{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 14px;
+  border:none;
+  background:#f97316;
+  color:white;
+  border-radius:999px;
+  font-size:14px;
+  cursor:pointer;
+}
+
+.order-summary-btn:hover{
+  background:#d97706;
+}
+
+.cart-btn{
+  position: relative;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:16px;
+  cursor:pointer;
+  color:white;
+}
+
+.cart-count{
+  position:absolute;
+  top:-8px;
+  right:-8px;
+  background:#f97316;
+  color:white;
+  font-size:12px;
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-weight:bold;
+}
+
+header .logo{
+  font-size:1.5rem;
+  font-weight:bold;
+}
+
+.last-order-summary{
+  max-width:1200px;
+  margin:20px auto;
+  padding:18px 20px;
+  background:#fff;
+  border-radius:18px;
+  box-shadow:0 12px 30px rgba(0,0,0,0.08);
+  color:#111;
+}
+.last-order-summary h2{
+  margin:0 0 10px;
+  font-size:22px;
+}
+.last-order-summary .summary-items{
+  margin-top:16px;
+}
+.last-order-summary .summary-items li{
+  margin-bottom:8px;
+  font-size:14px;
+}
+.last-order-summary .summary-footer{
+  margin-top:16px;
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.last-order-summary .summary-footer strong{
+  color:#f97316;
+}
+
+/* SLIDER */
+.slideshow-container{
+  position:relative;
+  width:100%;
+  height:700px;
+  overflow:hidden;
+  background:#000;
+}
+
+.slides{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  padding-left:80px;
+  opacity:0;
+  transition:opacity 0.6s ease;
+  background-size:cover;
+  background-position:center;
+  color:white;
+}
+
+.slides::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.35);
+}
+
+.slides.chinese-slide{
+  background-size:150%;
+  background-position:center center;
+}
+
+.slides.active{opacity:1;}
+
+.slide-text{
+  position:relative;
+  z-index:2;
+}
+
+.slide-text h1{
+  font-size:48px;
+}
+
+.arrow{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:44px;
+  height:44px;
+  border:none;
+  background:white;
+  font-size:22px;
+  border-radius:8px;
+  cursor:pointer;
+  z-index:3;
+}
+
+.arrow.left{left:15px;}
+.arrow.right{right:15px;}
+
+/* MAIN CONTENT */
+.main-content{
+  max-width:1400px;
+  margin:30px auto;
+  padding:0 20px;
+}
+
+.brand-list{
+  list-style:none;
+  padding:0;
+  margin:0 0 24px;
+}
+
+.brand-list li{
+  margin:60px 0;
+}
+
+.sub-category{
+  margin-left:15px;
+  list-style:disc;
+}
+
+.brand-search{
+  width:100%;
+  padding:6px 10px;
+  margin-bottom:10px;
+  border-radius:6px;
+  border:1px solid #ccc;
+}
+
+.brand-search:focus{
+  border-color:#2563eb;
+  box-shadow:0 0 0 2px rgba(37,99,235,0.2);
+}
+
+/* PRODUCT SECTION */
+.product-section{
+  flex:1;
+  width:100%;
+}
+
+.section-header{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  margin-bottom:20px;
+}
+
+.section-header h2{
+  margin:0;
+  font-size:30px;
+  font-weight:bold;
+}
+
+.categories{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+}
+
+.categories-label{
+  font-family:Arial, sans-serif;
+  font-size:20px;
+  font-weight:bold;
+  letter-spacing:0.8px;
+  color:#333;
+}
+
+.category-btn{
+  padding:10px 18px;
+  border:2px solid #2563eb;
+  background:white;
+  color:#2563eb;
+  border-radius:24px;
+  cursor:pointer;
+  font-family:Arial, sans-serif;
+  font-size:18px;
+  font-weight:700;
+  transition: all 0.3s;
+}
+
+.category-nav{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+  justify-content:center;
+  padding:32px 20px 20px;
+  margin-bottom:20px;
+}
+
+.category-card{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  width:200px;
+  text-align:center;
+  border-radius:16px;
+  overflow:hidden;
+  border:2px solid transparent;
+  text-decoration:none;
+  background:#ffffff;
+  transition:all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow:0 4px 12px rgba(0,0,0,0.08);
+  position:relative;
+}
+
+.category-card::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg, rgba(37,99,235,0.05), rgba(118,75,162,0.05));
+  opacity:0;
+  transition:opacity 0.35s ease;
+  z-index:1;
+  pointer-events:none;
+}
+
+.category-card:hover{
+  transform:translateY(-8px) scale(1.05);
+  box-shadow:0 16px 36px rgba(37,99,235,0.2);
+  border-color:rgba(37,99,235,0.3);
+}
+
+.category-card:hover::before{
+  opacity:1;
+}
+
+.category-card-image{
+  width:100%;
+  height:160px;
+  overflow:hidden;
+  position:relative;
+}
+
+.category-card img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.category-card:hover img{
+  transform:scale(1.12);
+}
+
+.category-card span{
+  display:block;
+  padding:16px 12px;
+  font-size:17px;
+  font-weight:700;
+  color:#2c2c54;
+  letter-spacing:0.3px;
+  position:relative;
+  z-index:2;
+}
+
+.category-anchor{
+  grid-column:1 / -1;
+  padding:10px 0 0;
+}
+
+.category-anchor h2{
+  margin:0 0 18px;
+  font-size:1.75rem;
+  font-weight:800;
+  color:#0f172a;
+}
+
+.category-btn:hover{
+  background:#2563eb;
+  color:white;
+}
+
+.category-btn.active{
+  background:#2563eb;
+  color:white;
+}
+
+.search-container{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  width:100%;
+  margin-top:16px;
+}
+
+.food-toggle-group{
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+
+.veg-toggle{
+  padding:12px 22px;
+  border:2px solid #2563eb;
+  border-radius:28px;
+  background:white;
+  color:#2563eb;
+  font-family:Arial, sans-serif;
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  box-shadow:0 2px 8px rgba(37,99,235,0.1);
+  position:relative;
+  overflow:hidden;
+}
+
+.veg-toggle::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg, rgba(255,255,255,0.3), rgba(255,255,255,0));
+  opacity:0;
+  transition:opacity 0.35s ease;
+}
+
+.veg-toggle.active,
+.veg-toggle:hover{
+  background:#2563eb;
+  color:white;
+  box-shadow:0 6px 20px rgba(37,99,235,0.35);
+  transform:translateY(-2px);
+}
+
+.veg-toggle:hover::before{
+  opacity:1;
+}
+
+/* ACCORDION STYLES */
+.section-header{
+  position:relative;
+  z-index:10;
+}
+
+.category-anchor h2{
+  position:relative;
+  padding-left:30px;
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  background:linear-gradient(135deg, rgba(37,99,235,0.08), rgba(118,75,162,0.05));
+  padding:16px 24px;
+  border-radius:12px;
+  border-left:4px solid #2563eb;
+  box-shadow:inset 0 2px 8px rgba(37,99,235,0.08);
+}
+
+.category-anchor h2::after{
+  content:'';
+  display:none;
+}
+
+.product-card{
+  animation:slideIn 0.35s ease;
+}
+
+@keyframes slideIn{
+  from{
+    opacity:0;
+    transform:translateY(10px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.section-search{
+  flex:1 1 360px;
+  max-width:520px;
+  padding:12px 18px;
+  border-radius:30px;
+  border:1px solid #ccc;
+  box-shadow:none;
+  font-family:Arial, sans-serif;
+}
+
+.section-search:focus{
+  border-color:#2563eb;
+  outline:none;
+  box-shadow:0 0 0 3px rgba(37,99,235,0.2);
+}
+
+/* PRODUCT GRID */
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:25px;
+}
+
+/* PRODUCT CARD */
+.product-card{
+  background:rgba(255,255,255,0.1);
+  backdrop-filter:blur(15px);
+  border:1px solid rgba(255,255,255,0.3);
+  border-radius:12px;
+  padding:18px;
+  text-align:center;
+  box-shadow:0 8px 32px rgba(31,38,135,0.2);
+  transition:0.3s;
+  display:flex;
+  flex-direction:column;
+}
+
+.product-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 10px 20px rgba(0,0,0,0.25);
+}
+
+.product-card img{
+  width:100%;
+  height:170px;
+  object-fit:cover;
+  border-radius:8px;
+}
+
+.product-card h3{
+  margin:10px 0 5px;
+}
+
+.product-card p{
+  font-weight:bold;
+}
+
+/* ADD TO CART */
+.add-to-cart{
+  margin-top:auto;
+  padding:8px 12px;
+  border:none;
+  background:#2563eb;
+  color:white;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.add-to-cart:hover{
+  background:#f97316;
+}
+
+/* SEARCH HIGHLIGHT */
+.highlight{
+  background:yellow;
+  color:black;
+  padding:0 2px;
+  border-radius:3px;
+}
+
+/* FOOTER */
+.footer{
+  margin-top: 40px;
+  background: rgba(255,255,255,0.88);
+  border: 1px solid rgba(255,255,255,0.9);
+  box-shadow: 0 18px 40px rgba(15, 23, 43, 0.08);
+  color: #102A43;
+  padding: 28px 32px;
+  border-radius: 26px;
+}
+
+.footer-content{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  max-width:1200px;
+  margin:auto;
+  gap:20px;
+}
+
+.footer-section{
+  flex:1;
+  min-width:250px;
+}
+
+.footer-section h3{
+  margin-bottom:10px;
+  color:#f97316;
+}
+
+.footer-section.right{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
+}
+
+.footer-section.right .feedback-btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:12px 20px;
+  background: linear-gradient(135deg, #2563EB, #38BDF8);
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 18px;
+  transition: transform 0.25s ease, filter 0.25s ease, box-shadow 0.25s ease;
+}
+
+.footer-section.right .feedback-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: 0 16px 30px rgba(37, 99, 235, 0.15);
+}
+
+.footer-section p{
+  margin:6px 0;
+  font-size:14px;
+}
+
+.footer-bottom{
+  text-align:center;
+  margin-top:30px;
+  padding-top:15px;
+  border-top:1px solid rgba(15, 23, 43, 0.08);
+  font-size:13px;
+  color:#475569;
+}
+
+/* VEG FILTER */
+.search-container{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  position:relative;
+}
+
+.favorite-panel{
+  width:100%;
+  margin-top:22px;
+  padding:20px 22px;
+  background:rgba(255,255,255,0.94);
+  border:1px solid rgba(37,99,235,0.15);
+  border-radius:22px;
+  box-shadow:0 20px 40px rgba(15,23,43,0.08);
+}
+
+.favorite-header{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+
+.favorite-header h3{
+  margin:0;
+  font-size:1.1rem;
+  color:#111827;
+}
+
+.favorite-header p{
+  margin:0;
+  color:#475569;
+  font-size:0.95rem;
+}
+
+.favorite-items{
+  display:grid;
+  grid-template-columns: repeat(4,1fr);
+  gap:18px;
+  margin-top:18px;
+}
+
+.favorite-item{
+  text-align:center;
+}
+
+.favorite-image{
+  width:100%;
+  height:250px;
+  overflow:hidden;
+  position:relative;
+}
+
+.favorite-item img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:18px;
+  transition:transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor:pointer;
+}
+
+.favorite-item img:hover{
+  transform:scale(1.12);
+}
+
+.favorite-item img:hover{
+  transform: scale(1.05);
+  box-shadow: 0 16px 30px rgba(15, 23, 43, 0.18);
+}
+
+.favorite-item p{
+  margin-top:10px;
+  font-weight:600;
+  color:#0f172a;
+}
+
+.offer-text{
+  margin-top:18px;
+  text-align:center;
+  color:#dc2626;
+  font-weight:800;
+  font-size:1.3rem;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+/* POPUP */
+.popup{
+  display:none;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.6);
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+}
+
+.popup-content{
+  background:white;
+  padding:25px;
+  border-radius:10px;
+  text-align:center;
+  width:350px;
+}
+
+.close{
+  float:right;
+  cursor:pointer;
+  font-size:20px;
+  color:red;
+}
+
+.fav-items{
+  display:flex;
+  justify-content:space-between;
+  margin-top:15px;
+}
+
+.fav-card{
+  width:90px;
+}
+
+.fav-card img{
+  width:90px;
+  height:90px;
+  object-fit:cover;
+  border-radius:8px;
+}
+
+.fav-card p{
+  font-size:14px;
+  margin-top:5px;
+}
+
+.radio-options{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(140px, 1fr));
+  gap:18px;
+  justify-items:center;
+}
+
+.radio-card{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:16px;
+  border:2px solid rgba(37, 99, 235, 0.2);
+  border-radius:18px;
+  background:#fff;
+  cursor:pointer;
+  transition:transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.radio-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 24px rgba(15,23,43,0.12);
+}
+
+.radio-card input{
+  display:none;
+}
+
+.radio-card img{
+  width:140px;
+  height:140px;
+  object-fit:cover;
+  border-radius:16px;
+  margin-bottom:10px;
+}
+
+.radio-card p{
+  margin:0;
+  font-weight:700;
+  color:#111827;
+}
+
+.radio-card input:checked + img,
+.radio-card input:checked + img + p{
+  border-color: #2563eb;
+}
+
+.radio-card input:checked + img{
+  box-shadow:0 0 0 4px rgba(37, 99, 235, 0.18);
+}
+
+  .order-summary-popup{
+    width:520px;
+    max-width:90vw;
+    max-height:85vh;
+    overflow-y:auto;
+    text-align:left;
+    padding:20px !important;
+  }
+
+  .order-summary-popup h2{
+    margin-top:0;
+    margin-bottom:15px;
+    font-size:20px;
+    color:#000;
+  }
+
+  .summary-section{
+    margin-bottom:8px;
+    line-height:1.4;
+    font-size:13px;
+  }
+
+  .summary-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:12px;
+    font-size:13px;
+  }
+
+  .summary-table th,
+  .summary-table td{
+    border:1px solid #e5e7eb;
+    padding:10px 8px;
+    text-align:left;
+    font-size:12px;
+  }
+
+  .summary-table th{
+    background:#f8fafc;
+    color:#111827;
+    font-weight:700;
+  }
+
+  .summary-table td:last-child{
+    text-align:right;
+  }
+
+  .summary-total-row td{
+    font-weight:700;
+    background:#f9fafb;
+  }
+
+  .order-summary-actions{
+    display:flex;
+    justify-content:flex-end;
+    gap:10px;
+    margin-top:15px;
+    margin-top:18px;
+  }
+
+  .order-download-btn{
+    padding:10px 16px;
+    border:none;
+    background:#2563eb;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+  }
+
+  .order-download-btn:hover{
+    background:#1d4ed8;
+  }
+</style>
+
+<style>
+/* DELIVERY OPTION MODAL STYLES */
+.delivery-option-card {
+  display: block;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: #fff;
+}
+
+.delivery-option-card:hover {
+  border-color: #2563eb;
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.15);
+  transform: translateY(-2px);
+}
+
+.delivery-option-card input[type="radio"] {
+  display: none;
+}
+
+.delivery-option-card input[type="radio"]:checked + .option-content {
+  border-color: #2563eb;
+  background: #f0f7ff;
+}
+
+.delivery-option-card input[type="radio"]:checked + .option-content h3 {
+  color: #2563eb;
+}
+
+.option-content {
+  text-align: center;
+  padding: 10px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.option-content h3 {
+  color: #374151;
+  transition: color 0.3s ease;
+}
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Legacy<span style="color:#f97316">Spicy</span></div>
+  <nav class="header-actions">
+    <a href="login.html" class="login-btn"><i class="fa-regular fa-user"></i>Login</a>
+    <button class="order-summary-btn" onclick="showOrderSummary()"><i class="fa-solid fa-receipt"></i>Order Summary</button>
+    <button class="order-summary-btn" onclick="openTrackOrderModal()" style="background: #10b981;"><i class="fa-solid fa-map"></i>Track Order</button>
+    <a href="cart.html" class="cart-btn">
+      <i class="fa-solid fa-cart-shopping"></i>Cart
+      <span class="cart-count" id="cart-count">0</span>
+    </a>
+  </nav>
+</header>
+
+<div id="lastOrderSummary" class="last-order-summary" style="display:none;"></div>
+
+<!-- TRACK ORDER MODAL -->
+<div id="trackOrderModal" class="modal" style="display:none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 9999; overflow-y: auto;">
+  <div class="modal-content" style="background: white; border-radius: 12px; width: 96%; max-width: 960px; margin: 30px auto; padding: 30px; box-shadow: 0 10px 40px rgba(0,0,0,0.2);">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+      <h2 style="margin: 0; color: #000;">📍 Track Your Order</h2>
+      <button onclick="closeTrackOrderModal()" style="background: none; border: none; font-size: 28px; cursor: pointer; color: #999;">&times;</button>
+    </div>
+    
+    <div id="trackOrderContent">
+      <div style="text-align: center; padding: 40px;">
+        <p>Loading your orders...</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ORDER SUMMARY MODAL -->
+<div id="order-summary-modal" class="modal" style="display:none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 9999; overflow-y: auto;">
+  <div class="modal-content order-summary-popup" style="background: white; border-radius: 12px; width: 96%; max-width: 800px; margin: 30px auto; box-shadow: 0 10px 40px rgba(0,0,0,0.2);">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+      <h2 style="margin: 0; color: #000;">📋 Order Summary</h2>
+      <button onclick="closeOrderSummary()" style="background: none; border: none; font-size: 28px; cursor: pointer; color: #999;">&times;</button>
+    </div>
+    
+    <div id="order-summary-details">
+      <div style="text-align: center; padding: 40px;">
+        <p>Loading order details...</p>
+      </div>
+    </div>
+    
+    <div class="order-summary-actions">
+      <button class="order-download-btn" onclick="downloadOrderSummaryPDF()">Download PDF</button>
+    </div>
+  </div>
+</div>
+
+<!-- DELIVERY OPTION MODAL -->
+<div id="delivery-option-modal" class="modal" style="display:none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 9999; overflow-y: auto;">
+  <div class="modal-content" style="background: white; border-radius: 12px; width: 96%; max-width: 600px; margin: 30px auto; padding: 30px; box-shadow: 0 10px 40px rgba(0,0,0,0.2);">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+      <h2 style="margin: 0; color: #000;">🚚 Choose Delivery Option</h2>
+      <button onclick="closeDeliveryOptionModal()" style="background: none; border: none; font-size: 28px; cursor: pointer; color: #999;">&times;</button>
+    </div>
+    
+    <p style="text-align: center; margin-bottom: 30px; color: #666;">How would you like to receive your order?</p>
+    
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px;">
+      <label class="delivery-option-card" for="restaurant-option">
+        <input type="radio" id="restaurant-option" name="deliveryOption" value="restaurant" checked>
+        <div class="option-content">
+          <img src="restaurant.jpg" alt="Restaurant Pickup" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; margin-bottom: 10px;">
+          <h3 style="margin: 0 0 5px 0; color: #2563eb;">🏪 Restaurant Pickup</h3>
+          <p style="margin: 0; font-size: 14px; color: #666;">Pick up your order directly from the restaurant</p>
+        </div>
+      </label>
+      
+      <label class="delivery-option-card" for="delivery-option">
+        <input type="radio" id="delivery-option" name="deliveryOption" value="delivery">
+        <div class="option-content">
+          <img src="deliverypatner.jpg" alt="Delivery Partner" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; margin-bottom: 10px;">
+          <h3 style="margin: 0 0 5px 0; color: #f97316;">🚚 Delivery Partner</h3>
+          <p style="margin: 0; font-size: 14px; color: #666;">Get your order delivered to your doorstep</p>
+        </div>
+      </label>
+    </div>
+    
+    <div style="text-align: center;">
+      <button onclick="saveDeliveryOption()" style="padding: 12px 30px; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer;">Continue</button>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDER -->
+<div class="slideshow-container">
+  <button class="arrow left" onclick="prevSlide()">&#10094;</button>
+  <div class="slides active" style="background-image:url('North Indian.jpg')">
+    <div class="slide-text"><h1>North Indian</h1></div>
+  </div>
+  <div class="slides" style="background-image:url('South Indian.jpg')">
+    <div class="slide-text"><h1>South Indian</h1></div>
+  </div>
+  <div class="slides chinese-slide" style="background-image:url('chinese food.jpg')">
+    <div class="slide-text"><h1>Chinese</h1></div>
+  </div>
+  <div class="slides" style="background-image:url('fast food.jpg')">
+    <div class="slide-text"><h1>Fast Food</h1></div>
+  </div>
+  <div class="slides" style="background-image:url('desert.jpg')">
+    <div class="slide-text"><h1>Desert</h1></div>
+  </div>
+  <button class="arrow right" onclick="nextSlide()">&#10095;</button>
+</div>
+
+<div style="padding: 24px 0;">
+  <h3 style="margin: 0 0 20px; font-size: 1.4rem; font-weight: 700; text-align: center; color: #102A43;">CATEGORIES</h3>
+  <div class="category-nav">
+    <a href="#north-indian" class="category-card">
+      <div class="category-card-image">
+        <img src="img.jpg.jpg" alt="North Indian">
+      </div>
+      <span>North Indian</span>
+    </a>
+    <a href="#south-indian" class="category-card">
+      <div class="category-card-image">
+        <img src="img1.jpg.jpg" alt="South Indian">
+      </div>
+      <span>South Indian</span>
+    </a>
+    <a href="#chinese" class="category-card">
+      <div class="category-card-image">
+        <img src="img2.jpg.jpg" alt="Chinese">
+      </div>
+      <span>Chinese</span>
+    </a>
+    <a href="#fast-food" class="category-card">
+      <div class="category-card-image">
+        <img src="img4.jpg.jpg" alt="Fast Food">
+      </div>
+      <span>Fast Food</span>
+    </a>
+    <a href="#desert" class="category-card">
+      <div class="category-card-image">
+        <img src="cake.jpg" alt="Dessert">
+      </div>
+      <span>Dessert</span>
+    </a>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+  <!-- PRODUCTS -->
+  <div class="product-section">
+    <div class="section-header">
+      <h2>Legacy in EveryBite-Fire in EveryFlavor</h2>
+      <div class="search-container">
+        <input type="text" class="section-search" placeholder="Search for products......." onkeyup="searchProducts()">
+        <div class="food-toggle-group">
+          <button class="veg-toggle active" onclick="setFoodType('All', this)"><span>🍽️</span> All</button>
+          <button class="veg-toggle" onclick="setFoodType('Veg', this)"><span>🥦</span> Veg</button>
+          <button class="veg-toggle" onclick="setFoodType('Non-Veg', this)"><span>🍗</span> Non-Veg</button>
+        </div>
+      </div>
+
+      <div class="favorite-panel">
+        <div class="favorite-header">
+          <h3>🔥 Most Favorite Orders 🔥</h3>
+          <p>Top picks from our customers, ready to spice up your day.</p>
+        </div>
+        <div class="favorite-items">
+          <div class="favorite-item">
+            <div class="favorite-image">
+              <img src="Dal Makhani.jpg" alt="Dal Makhani" onclick="document.querySelector('#dal-makhani').scrollIntoView({behavior:'smooth'})">
+            </div>
+            <p>Dal Makhani</p>
+          </div>
+          <div class="favorite-item">
+            <div class="favorite-image">
+              <img src="red velvet rolls.jpg" alt="Red Velvet Rolls" onclick="document.querySelector('#red-velvet-rolls').scrollIntoView({behavior:'smooth'})">
+            </div>
+            <p>Red Velvet Rolls</p>
+          </div>
+          <div class="favorite-item">
+            <div class="favorite-image">
+              <img src="custard Gulab jamun.jpg" alt="Custard Gulab Jamun" onclick="document.querySelector('#custard-gulab-jamun').scrollIntoView({behavior:'smooth'})">
+            </div>
+            <p>Custard Gulab Jamun</p>
+          </div>
+          <div class="favorite-item">
+            <div class="favorite-image">
+              <img src="burger.jpg" alt="Burger" onclick="document.querySelector('#burger').scrollIntoView({behavior:'smooth'})">
+            </div>
+            <p>Burger</p>
+          </div>
+        </div>
+        <div class="offer-text">Orders above ₹499/- get free delivery!</div>
+      </div>
+    </div>
+
+    <div class="product-grid">
+
+      <div id="north-indian" class="category-anchor"><h2>🍛 North Indian</h2></div>
+      <div class="product-card" data-brand="ALL" data-category="North Indian">
+        <img src="aalu paratha.jpg" alt="Aalu Paratha">
+        <h3>Aalu Paratha</h3>
+        <p>₹180</p>
+        <button class="add-to-cart" onclick="addToCart('Aalu Paratha','aalu paratha.jpg',180)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="North Indian">
+        <img src="Butter Roast.jpg">
+        <h3>Butter Roast</h3>
+        <p>₹180</p>
+        <button class="add-to-cart" onclick="addToCart('Butter Roast','Butter Roast.jpg',180)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="North Indian">
+        <img src="Chapati.jpg">
+        <h3>Chapati</h3>
+        <p>₹225</p>
+        <button class="add-to-cart" onclick="addToCart('Chapati','Chapati.jpg',225)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="North Indian">
+        <img src="chole bhature.jpg">
+        <h3>Chole Bhature</h3>
+        <p>₹195</p>
+        <button class="add-to-cart" onclick="addToCart('Chole Bhature','chole bhature.jpg',195)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Chinese">
+        <img src="Crispy Mozzarella.jpg">
+        <h3>Crispy Mozzarella</h3>
+        <p>₹135</p>
+        <button class="add-to-cart" onclick="addToCart('Crispy Mozzarella','Crispy Mozzarella.jpg',135)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" id="dal-makhani" data-brand="ALL" data-category="North Indian">
+        <img src="Dal Makhani.jpg">
+        <h3>Dal Makhani</h3>
+        <p>₹165</p>
+        <button class="add-to-cart" onclick="addToCart('Dal Makhani','Dal Makhani.jpg',165)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="North Indian">
+        <img src="Khichdi.jpg">
+        <h3>Khichdi</h3>
+        <p>₹225</p>
+        <button class="add-to-cart" onclick="addToCart('Khichdi','Khichdi.jpg',225)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="North Indian">
+        <img src="lachha paratha.jpg">
+        <h3>Lachha Paratha</h3>
+        <p>₹210</p>
+        <button class="add-to-cart" onclick="addToCart('Lachha Paratha','lachha paratha.jpg',210)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Desert">
+        <img src="Lassi.jpg">
+        <h3>Lassi</h3>
+        <p>₹195</p>
+        <button class="add-to-cart" onclick="addToCart('Lassi','Lassi.jpg',195)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="North Indian">
+        <img src="litti choka.jpg">
+        <h3>Litti Choka</h3>
+        <p>₹165</p>
+        <button class="add-to-cart" onclick="addToCart('Litti Choka','litti choka.jpg',165)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="South Indian">
+        <img src="Medu vada.jpg">
+        <h3>Medu Vada</h3>
+        <p>₹135</p>
+        <button class="add-to-cart" onclick="addToCart('Medu Vada','Medu vada.jpg',135)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="North Indian">
+        <img src="moong dal.jpg">
+        <h3>Moong Dal</h3>
+        <p>₹135</p>
+        <button class="add-to-cart" onclick="addToCart('Moong Dal','moong dal.jpg',135)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="North Indian">
+        <img src="naan.jpg">
+        <h3>Naan</h3>
+        <p>₹180</p>
+        <button class="add-to-cart" onclick="addToCart('Naan','naan.jpg',180)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="North Indian">
+        <img src="Paneer Butter Masala.jpg">
+        <h3>Paneer Butter Masala</h3>
+        <p>₹180</p>
+        <button class="add-to-cart" onclick="addToCart('Paneer Butter Masala','Paneer Butter Masala.jpg',180)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="North Indian">
+        <img src="Paneer Paratha.jpg">
+        <h3>Paneer Paratha</h3>
+        <p>₹210</p>
+        <button class="add-to-cart" onclick="addToCart('Paneer Paratha','Paneer Paratha.jpg',210)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="North Indian">
+        <img src="Paneer Tikka.jpg">
+        <h3>Paneer Tikka</h3>
+        <p>₹180</p>
+        <button class="add-to-cart" onclick="addToCart('Paneer Tikka','Paneer Tikka.jpg',180)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="North Indian">
+        <img src="paw bhaji.jpg">
+        <h3>Paw Bhaji</h3>
+        <p>₹135</p>
+        <button class="add-to-cart" onclick="addToCart('Paw Bhaji','paw bhaji.jpg',135)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="North Indian">
+        <img src="rajma.jpg">
+        <h3>Rajma</h3>
+        <p>₹195</p>
+        <button class="add-to-cart" onclick="addToCart('Rajma','rajma.jpg',195)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="North Indian">
+        <img src="rice.jpg">
+        <h3>Rice</h3>
+        <p>₹180</p>
+        <button class="add-to-cart" onclick="addToCart('Rice','rice.jpg',180)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="North Indian">
+        <img src="rice sambhar.jpg">
+        <h3>Rice Sambhar</h3>
+        <p>₹180</p>
+        <button class="add-to-cart" onclick="addToCart('Rice Sambhar','rice sambhar.jpg',180)">Add to Cart</button>
+      </div>
+
+      
+
+      <div class="product-card" data-brand="ALL" data-category="North Indian">
+        <img src="samosa.jpg">
+        <h3>Samosa</h3>
+        <p>₹210</p>
+        <button class="add-to-cart" onclick="addToCart('Samosa','samosa.jpg',210)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="North Indian">
+        <img src="Seekh Kebab.jpg">
+        <h3>Seekh Kebab</h3>
+        <p>₹165</p>
+        <button class="add-to-cart" onclick="addToCart('Seekh Kebab','Seekh Kebab.jpg',165)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="North Indian">
+        <img src="vada.jpg" alt="Vada">
+        <h3>Vada</h3>
+        <p>₹180</p>
+        <button class="add-to-cart" onclick="addToCart('Vada','vada.jpg',180)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="North Indian">
+        <img src="Tandoori Chicken.webp">
+        <h3>Tandoori Chicken</h3>
+        <p>₹280</p>
+        <button class="add-to-cart" onclick="addToCart('Tandoori Chicken','Tandoori Chicken.webp',280)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="North Indian">
+        <img src="Galouti Kebab.jpg">
+        <h3>Galouti Kebab</h3>
+        <p>₹200</p>
+        <button class="add-to-cart" onclick="addToCart('Galouti Kebab','Galouti Kebab.jpg',200)">Add to Cart</button>
+      </div>
+
+      <!-- Butter Chicken moved to South Indian section -->
+
+      <div id="south-indian" class="category-anchor"><h2>🥥 South Indian</h2></div>
+      <div class="product-card" data-brand="ALL" data-category="South Indian">
+        <img src="Authentic Sounth Indian Sanbar.jpg" alt="Authentic South Indian Sanbar">
+        <h3>Authentic South Indian Sanbar</h3>
+        <p>₹195</p>
+        <button class="add-to-cart" onclick="addToCart('Authentic South Indian Sanbar','Authentic Sounth Indian Sanbar.jpg',195)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Desert">
+        <img src="cold coffee.jpg">
+        <h3>Cold Coffee</h3>
+        <p>₹165</p>
+        <button class="add-to-cart" onclick="addToCart('Cold Coffee','cold coffee.jpg',165)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="South Indian">
+        <img src="Dosa.jpg">
+        <h3>Dosa</h3>
+        <p>₹180</p>
+        <button class="add-to-cart" onclick="addToCart('Dosa','Dosa.jpg',180)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="South Indian">
+        <img src="Filter Coffee.jpg">
+        <h3>Filter Coffee</h3>
+        <p>₹195</p>
+        <button class="add-to-cart" onclick="addToCart('Filter Coffee','Filter Coffee.jpg',195)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="South Indian">
+        <img src="idli.jpg">
+        <h3>Idli</h3>
+        <p>₹180</p>
+        <button class="add-to-cart" onclick="addToCart('Idli','idli.jpg',180)">Add to Cart</button>
+      </div>
+
+    
+
+      <div class="product-card" data-brand="ALL" data-category="South Indian">
+        <img src="mini idli.jpg">
+        <h3>Mini Idli</h3>
+        <p>₹135</p>
+        <button class="add-to-cart" onclick="addToCart('Mini Idli','mini idli.jpg',135)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="South Indian">
+        <img src="Nool Puttu.jpg">
+        <h3>Nool Puttu</h3>
+        <p>₹150</p>
+        <button class="add-to-cart" onclick="addToCart('Nool Puttu','Nool Puttu.jpg',150)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="South Indian">
+        <img src="Podi Idli.jpg">
+        <h3>Podi Idli</h3>
+        <p>₹135</p>
+        <button class="add-to-cart" onclick="addToCart('Podi Idli','Podi Idli.jpg',135)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="South Indian">
+        <img src="Set Dosas.jpg">
+        <h3>Set Dosa</h3>
+        <p>₹120</p>
+        <button class="add-to-cart" onclick="addToCart('Set Dosa','Set Dosas.jpg',120)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="South Indian">
+        <img src="Uttapam.jpg" alt="Uttapam">
+        <h3>Uttapam</h3>
+        <p>₹225</p>
+        <button class="add-to-cart" onclick="addToCart('Uttapam','Uttapam.jpg',225)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="South Indian">
+        <img src="idli sambhar.jpg">
+        <h3>Idli Sambhar</h3>
+        <p>₹180</p>
+        <button class="add-to-cart" onclick="addToCart('Idli Sambhar','idli sambhar.jpg',180)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="South Indian">
+        <img src="Medu vada.jpg">
+        <h3>Medu Vada</h3>
+        <p>₹135</p>
+        <button class="add-to-cart" onclick="addToCart('Medu Vada','Medu vada.jpg',135)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="South Indian">
+        <img src="rice sambhar.jpg">
+        <h3>Rice Sambhar</h3>
+        <p>₹180</p>
+        <button class="add-to-cart" onclick="addToCart('Rice Sambhar','rice sambhar.jpg',180)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="South Indian">
+        <img src="mutton.jpg">
+        <h3>Mutton Curry</h3>
+        <p>₹250</p>
+        <button class="add-to-cart" onclick="addToCart('Mutton Curry','mutton.jpg',250)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="South Indian">
+        <img src="Fish Curry.jpg">
+        <h3>Fish Curry</h3>
+        <p>₹200</p>
+        <button class="add-to-cart" onclick="addToCart('Fish Curry','Fish Curry.jpg',200)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="South Indian">
+        <img src="eggplant curry.jpg">
+        <h3>Eggplant Curry</h3>
+        <p>₹150</p>
+        <button class="add-to-cart" onclick="addToCart('Eggplant Curry','eggplant curry.jpg',150)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="South Indian">
+        <img src="Chicken Dum Biryani.jpg">
+        <h3>Chicken Dum Biryani</h3>
+        <p>₹220</p>
+        <button class="add-to-cart" onclick="addToCart('Chicken Dum Biryani','Chicken Dum Biryani.jpg',220)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="South Indian">
+        <img src="Butter chiken.jpg">
+        <h3>Butter Chiken</h3>
+        <p>₹195</p>
+        <button class="add-to-cart" onclick="addToCart('Butter Chiken','Butter chiken.jpg',195)">Add to Cart</button>
+      </div>
+
+      <div id="chinese" class="category-anchor"><h2>🍜 Chinese</h2></div>
+      <div class="product-card" data-brand="ALL" data-category="Chinese">
+        <img src="chicken with sauch.jpg" alt="Chicken With Sauch">
+        <h3>Chicken With Sauch</h3>
+        <p>₹150</p>
+        <button class="add-to-cart" onclick="addToCart('Chicken With Sauch','chicken with sauch.jpg',150)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Chinese">
+        <img src="chilli paneer.jpg">
+        <h3>Chilli Paneer</h3>
+        <p>₹195</p>
+        <button class="add-to-cart" onclick="addToCart('Chilli Paneer','chilli paneer.jpg',195)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Fast Food">
+        <img src="fried momos.jpg">
+        <h3>Fried Momos</h3>
+        <p>₹165</p>
+        <button class="add-to-cart" onclick="addToCart('Fried Momos','fried momos.jpg',165)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Chinese">
+        <img src="Fried Rice.jpg">
+        <h3>Fried Rice</h3>
+        <p>₹150</p>
+        <button class="add-to-cart" onclick="addToCart('Fried Rice','Fried Rice.jpg',150)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Chinese">
+        <img src="Gobi Manchurian.jpg">
+        <h3>Gobi Manchurian</h3>
+        <p>₹225</p>
+        <button class="add-to-cart" onclick="addToCart('Gobi Manchurian','Gobi Manchurian.jpg',225)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Chinese">
+        <img src="Hakka Noodles.jpg">
+        <h3>Hakka Noodles</h3>
+        <p>₹195</p>
+        <button class="add-to-cart" onclick="addToCart('Hakka Noodles','Hakka Noodles.jpg',195)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Fast Food">
+        <img src="kurkuremomos.jpg">
+        <h3>Kurkuremomos</h3>
+        <p>₹180</p>
+        <button class="add-to-cart" onclick="addToCart('Kurkuremomos','kurkuremomos.jpg',180)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Chinese">
+        <img src="Manchurian Noodles.jpg">
+        <h3>Manchurian Noodles</h3>
+        <p>₹150</p>
+        <button class="add-to-cart" onclick="addToCart('Manchurian Noodles','Manchurian Noodles.jpg',150)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Chinese">
+        <img src="momos.jpg" alt="Momos">
+        <h3>Momos</h3>
+        <p>₹195</p>
+        <button class="add-to-cart" onclick="addToCart('Momos','momos.jpg',195)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Chinese">
+        <img src="red saucepasta.jpg" alt="Red Saucepasta">
+        <h3>Red Saucepasta</h3>
+        <p>₹210</p>
+        <button class="add-to-cart" onclick="addToCart('Red Saucepasta','red saucepasta.jpg',210)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Chinese">
+        <img src="Crispy Mozzarella.jpg">
+        <h3>Crispy Mozzarella</h3>
+        <p>₹135</p>
+        <button class="add-to-cart" onclick="addToCart('Crispy Mozzarella','Crispy Mozzarella.jpg',135)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Chinese">
+        <img src="fried fish.jpg">
+        <h3>Fried Fish</h3>
+        <p>₹150</p>
+        <button class="add-to-cart" onclick="addToCart('Fried Fish','fried fish.jpg',150)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Chinese">
+        <img src="Chicken Manchow Soup.jpg">
+        <h3>Chicken Manchow Soup</h3>
+        <p>₹150</p>
+        <button class="add-to-cart" onclick="addToCart('Chicken Manchow Soup','Chicken Manchow Soup.jpg',150)">Add to Cart</button>
+      </div>
+
+      <div id="fast-food" class="category-anchor"><h2>🍔 Fast Food</h2></div>
+      <div class="product-card" id="burger" data-brand="ALL" data-category="Fast Food">
+        <img src="burger.jpg" alt="Burger">
+        <h3>Burger</h3>
+        <p>₹210</p>
+        <button class="add-to-cart" onclick="addToCart('Burger','burger.jpg',210)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Fast Food">
+        <img src="burgers.jpg">
+        <h3>Chiken Burger</h3>
+        <p>₹225</p>
+        <button class="add-to-cart" onclick="addToCart('Chiken Burger','burgers.jpg',225)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Fast Food">
+        <img src="Cheese Maggie.jpg">
+        <h3>Cheese Maggie</h3>
+        <p>₹195</p>
+        <button class="add-to-cart" onclick="addToCart('Cheese Maggie','Cheese Maggie.jpg',195)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Fast Food">
+        <img src="cheesepasta.jpg">
+        <h3>Cheesepasta</h3>
+        <p>₹165</p>
+        <button class="add-to-cart" onclick="addToCart('Cheesepasta','cheesepasta.jpg',165)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Fast Food">
+        <img src="Cheesy Garlic Chicken Wraps.jpg">
+        <h3>Cheesy Garlic Chicken Wraps</h3>
+        <p>₹165</p>
+        <button class="add-to-cart" onclick="addToCart('Cheesy Garlic Chicken Wraps','Cheesy Garlic Chicken Wraps.jpg',165)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Fast Food">
+        <img src="Chicken Kathi Roll.jpg">
+        <h3>Chicken Kathi Roll</h3>
+        <p>₹150</p>
+        <button class="add-to-cart" onclick="addToCart('Chicken Kathi Roll','Chicken Kathi Roll.jpg',150)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Fast Food">
+        <img src="Chicken Sandwich.jpg">
+        <h3>Chicken Sandwich</h3>
+        <p>₹120</p>
+        <button class="add-to-cart" onclick="addToCart('Chicken Sandwich','Chicken Sandwich.jpg',120)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Fast Food">
+        <img src="chiken pizza.jpg">
+        <h3>Chiken Pizza</h3>
+        <p>₹180</p>
+        <button class="add-to-cart" onclick="addToCart('Chiken Pizza','chiken pizza.jpg',180)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Fast Food">
+        <img src="chiken roll.jpg">
+        <h3>Chiken Roll</h3>
+        <p>₹165</p>
+        <button class="add-to-cart" onclick="addToCart('Chiken Roll','chiken roll.jpg',165)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Desert">
+        <img src="Creamy Pasta.jpg">
+        <h3>Creamy Pasta</h3>
+        <p>₹180</p>
+        <button class="add-to-cart" onclick="addToCart('Creamy Pasta','Creamy Pasta.jpg',180)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Desert">
+        <img src="Creamy Pasta Night.jpg">
+        <h3>Creamy Pasta Night</h3>
+        <p>₹150</p>
+        <button class="add-to-cart" onclick="addToCart('Creamy Pasta Night','Creamy Pasta Night.jpg',150)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Desert">
+        <img src="dahipuri.jpg">
+        <h3>Dahipuri</h3>
+        <p>₹120</p>
+        <button class="add-to-cart" onclick="addToCart('Dahipuri','dahipuri.jpg',120)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Fast Food">
+        <img src="extra cheese pizza.jpg">
+        <h3>Extra Cheese Pizza</h3>
+        <p>₹150</p>
+        <button class="add-to-cart" onclick="addToCart('Extra Cheese Pizza','extra cheese pizza.jpg',150)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Fast Food">
+        <img src="french fries.jpg">
+        <h3>French Fries</h3>
+        <p>₹180</p>
+        <button class="add-to-cart" onclick="addToCart('French Fries','french fries.jpg',180)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Fast Food">
+        <img src="hotdog.jpg">
+        <h3>Hotdog</h3>
+        <p>₹210</p>
+        <button class="add-to-cart" onclick="addToCart('Hotdog','hotdog.jpg',210)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Fast Food">
+        <img src="Maggi.jpg">
+        <h3>Maggi</h3>
+        <p>₹195</p>
+        <button class="add-to-cart" onclick="addToCart('Maggi','Maggi.jpg',195)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Fast Food">
+        <img src="mozzarella pizza.jpg">
+        <h3>Mozzarella Pizza</h3>
+        <p>₹120</p>
+        <button class="add-to-cart" onclick="addToCart('Mozzarella Pizza','mozzarella pizza.jpg',120)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Desert">
+        <img src="panipuri.jpg">
+        <h3>Panipuri</h3>
+        <p>₹120</p>
+        <button class="add-to-cart" onclick="addToCart('Panipuri','panipuri.jpg',120)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Fast Food">
+        <img src="pizza.jpg">
+        <h3>Pizza</h3>
+        <p>₹195</p>
+        <button class="add-to-cart" onclick="addToCart('Pizza','pizza.jpg',195)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Fast Food">
+        <img src="pizzaa.jpg">
+        <h3>Pizzaa</h3>
+        <p>₹210</p>
+        <button class="add-to-cart" onclick="addToCart('Pizzaa','pizzaa.jpg',210)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Fast Food">
+        <img src="puri.jpg">
+        <h3>Puri</h3>
+        <p>₹180</p>
+        <button class="add-to-cart" onclick="addToCart('Puri','puri.jpg',180)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="North Indian">
+        <img src="sabodana pakoda.jpg">
+        <h3>Sabodana Pakoda</h3>
+        <p>₹225</p>
+        <button class="add-to-cart" onclick="addToCart('Sabodana Pakoda','sabodana pakoda.jpg',225)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Fast Food">
+        <img src="Pull Apart Pizza Bread Recipe.jpg">
+        <h3>Pull Apart Pizza Bread</h3>
+        <p>₹200</p>
+        <button class="add-to-cart" onclick="addToCart('Pull Apart Pizza Bread','Pull Apart Pizza Bread Recipe.jpg',200)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Fast Food">
+        <img src="sandwitch.jpg" alt="Sandwitch">
+        <h3>Sandwitch</h3>
+        <p>₹135</p>
+        <button class="add-to-cart" onclick="addToCart('Sandwitch','sandwitch.jpg',135)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Fast Food">
+        <img src="vadapaw.jpg" alt="Vadapaw">
+        <h3>Vadapaw</h3>
+        <p>₹225</p>
+        <button class="add-to-cart" onclick="addToCart('Vadapaw','vadapaw.jpg',225)">Add to Cart</button>
+      </div>
+
+      <div id="desert" class="category-anchor"><h2>🍰 Dessert & Drinks</h2></div>
+      <div class="product-card" data-brand="ALL" data-category="Desert">
+        <img src="BEST ICE CREAM.jpg" alt="Best Ice Cream">
+        <h3>Best Ice Cream</h3>
+        <p>₹210</p>
+        <button class="add-to-cart" onclick="addToCart('Best Ice Cream','BEST ICE CREAM.jpg',210)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Desert">
+        <img src="cake.jpg">
+        <h3>Cake</h3>
+        <p>₹180</p>
+        <button class="add-to-cart" onclick="addToCart('Cake','cake.jpg',180)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Desert">
+        <img src="omelet.jpg">
+        <h3>Omelet</h3>
+        <p>₹150</p>
+        <button class="add-to-cart" onclick="addToCart('Omelet','omelet.jpg',150)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Desert">
+        <img src="chocolate shake.jpg">
+        <h3>Chocolate Shake</h3>
+        <p>₹225</p>
+        <button class="add-to-cart" onclick="addToCart('Chocolate Shake','chocolate shake.jpg',225)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" id="custard-gulab-jamun" data-brand="ALL" data-category="Desert">
+        <img src="Custard Gulab Jamun.jpg">
+        <h3>Custard Gulab Jamun</h3>
+        <p>₹165</p>
+        <button class="add-to-cart" onclick="addToCart('Custard Gulab Jamun','Custard Gulab Jamun.jpg',165)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Desert">
+        <img src="Gajar  ka Halwa.jpg">
+        <h3>Gajar Ka Halwa</h3>
+        <p>₹210</p>
+        <button class="add-to-cart" onclick="addToCart('Gajar Ka Halwa','Gajar  ka Halwa.jpg',210)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Desert">
+        <img src="handmade chocolate-filled rolled crêpes.jpg">
+        <h3>Chocolate Rolled Crêpes</h3>
+        <p>₹225</p>
+        <button class="add-to-cart" onclick="addToCart('Chocolate Rolled Crêpes','handmade chocolate-filled rolled crêpes.jpg',225)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Desert">
+        <img src="Ice Cream.jpg">
+        <h3>Ice Cream</h3>
+        <p>₹135</p>
+        <button class="add-to-cart" onclick="addToCart('Ice Cream','Ice Cream.jpg',135)">Add to Cart</button>
+      </div>
+
+      
+
+      <div class="product-card" data-brand="ALL" data-category="Desert">
+        <img src="kheer.jpg">
+        <h3>Kheer</h3>
+        <p>₹195</p>
+        <button class="add-to-cart" onclick="addToCart('Kheer','kheer.jpg',195)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Desert">
+        <img src="Rasgulla.jpg">
+        <h3>Rasgulla</h3>
+        <p>₹120</p>
+        <button class="add-to-cart" onclick="addToCart('Rasgulla','Rasgulla.jpg',120)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Desert">
+        <img src="rashmalai.jpg">
+        <h3>Rashmalai</h3>
+        <p>₹135</p>
+        <button class="add-to-cart" onclick="addToCart('Rashmalai','rashmalai.jpg',135)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" id="red-velvet-rolls" data-brand="ALL" data-category="Desert">
+        <img src="Red Velvet Rolls.jpg">
+        <h3>Red Velvet Rolls</h3>
+        <p>₹120</p>
+        <button class="add-to-cart" onclick="addToCart('Red Velvet Rolls','Red Velvet Rolls.jpg',120)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-brand="ALL" data-category="Desert">
+        <img src="honey cake.jpg">
+        <h3>Honey Cake</h3>
+        <p>₹180</p>
+        <button class="add-to-cart" onclick="addToCart('Honey Cake','honey cake.jpg',180)">Add to Cart</button>
+      </div>
+
+    </div>
+
+
+<script>
+
+  
+/* SLIDER */
+let index = 0;
+const slides = document.querySelectorAll(".slides");
+function showSlide(i){
+  slides.forEach(slide => slide.classList.remove("active"));
+  slides[i].classList.add("active");
+}
+function nextSlide(){ index = (index + 1) % slides.length; showSlide(index); }
+function prevSlide(){ index = (index - 1 + slides.length) % slides.length; showSlide(index); }
+setInterval(nextSlide,4000);
+
+let selectedFoodType = "All";
+let selectedCategory = "All";
+
+/* CATEGORY FILTER */
+function filterByCategory(category, btn){
+  selectedCategory = category;
+  document.querySelectorAll(".category-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  filterAll();
+  if (category === 'All') {
+    document.querySelector('.product-section')?.scrollIntoView({ behavior: 'smooth' });
+  } else {
+    const anchorId = category.toLowerCase().replace(/\s+/g, '-');
+    document.getElementById(anchorId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+/* VEG NON VEG */
+function setFoodType(type, btn){
+  selectedFoodType = type;
+  document.querySelectorAll(".veg-toggle").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  filterAll();
+}
+
+/* SEARCH */
+function searchProducts(){
+  filterAll();
+}
+
+const nonVegImages = [
+  'Butter chiken.jpg',
+  'Cheesy Garlic Chicken Wraps.jpg',
+  'Chicken Kathi Roll.jpg',
+  'Chicken Sandwich.jpg',
+  'chicken with sauch.jpg',
+  'chiken pizza.jpg',
+  'chiken roll.jpg',
+  'fried fish.jpg',
+  'Seekh Kebab.jpg',
+  'burgers.jpg',
+  'omelet.jpg',
+  'mutton.jpg',
+  'Fish Curry.jpg',
+  'Chicken Dum Biryani.jpg',
+  'Tandoori Chicken.webp',
+  'Galouti Kebab.jpg',
+  'Chicken Manchow Soup.jpg',
+  'honey cake.jpg',
+  'eggplant curry.jpg'
+];
+
+function filterAll(){
+  const input = document.querySelector(".section-search").value.toLowerCase();
+  const products = document.querySelectorAll(".product-card");
+
+  products.forEach(product=>{
+    const titleEl = product.querySelector("h3");
+    const originalText = titleEl.textContent;
+    const lowerText = originalText.toLowerCase();
+    const imgSrc = decodeURIComponent(product.querySelector("img").src.split('/').pop());
+    let type = "Veg";
+    if (nonVegImages.includes(imgSrc)) {
+      type = "Non-Veg";
+    }
+
+    const typeMatch = selectedFoodType === "All" || selectedFoodType === type;
+    const categoryMatch = selectedCategory === "All" || product.dataset.category === selectedCategory;
+    const searchMatch = lowerText.includes(input);
+
+    if(typeMatch && categoryMatch && (input === "" || searchMatch)){
+      product.style.display="";
+      if(input){
+        const regex = new RegExp(`(${input})`,"gi");
+        titleEl.innerHTML = originalText.replace(regex, `<span class="highlight">$1</span>`);
+      } else {
+        titleEl.textContent = originalText;
+      }
+    } else {
+      product.style.display="none";
+      titleEl.textContent = originalText;
+    }
+  });
+}
+/* FILTER PRODUCTS BY BRAND & CATEGORY */
+function filterProducts() {
+  const selectedBrandEl = document.querySelector('input[name="brand"]:checked');
+  const selectedCategoryEl = document.querySelector('input[name="category"]:checked');
+  
+  const selectedBrand = selectedBrandEl ? selectedBrandEl.value : "All";
+  const selectedCategory = selectedCategoryEl ? selectedCategoryEl.value : "All";
+  
+  const products = document.querySelectorAll(".product-card");
+  products.forEach(product => {
+    const brandMatch = selectedBrand === "All" || product.dataset.brand === selectedBrand;
+    const categoryMatch = selectedCategory === "All" || product.dataset.category === selectedCategory;
+    
+    if (brandMatch && categoryMatch) {
+      product.style.display = "";
+    } else {
+      product.style.display = "none";
+    }
+  });
+}
+
+/* FILTER BRANDS BY SEARCH */
+function filterBrands(){
+  const input = document.querySelector(".brand-search").value.toLowerCase();
+  const brands = document.querySelectorAll(".brand-list li");
+  brands.forEach(brand=>{
+    const text = brand.textContent.toLowerCase();
+    if(text.includes(input)){
+      brand.style.display="";
+    }else{
+      brand.style.display="none";
+    }
+  });
+}
+
+/* API BASE URL */
+const API_URL = "/api";
+
+/* ADD TO CART FUNCTION WITH API */
+async function addToCart(productName, img, price) {
+  try {
+    const response = await fetch(`${API_URL}/cart`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      credentials: 'include',
+      body: JSON.stringify({
+        product_name: productName,
+        product_image: img,
+        price: price,
+        quantity: 1
+      })
+    });
+
+    let data = {};
+    try {
+      data = await response.json();
+    } catch (jsonError) {
+      data = {};
+    }
+
+    if (response.ok) {
+      showMessage(productName + ' added to cart!', 'success');
+      updateCartCount();
+      const deliveryPopupShown = sessionStorage.getItem('deliveryOptionShown') === 'true';
+      if (!deliveryPopupShown) {
+        setTimeout(() => {
+          openDeliveryOptionModal();
+          sessionStorage.setItem('deliveryOptionShown', 'true');
+        }, 1000);
+      }
+      return;
+    }
+
+    if (response.status === 401) {
+      showMessage('Please login to add items to cart.', 'error');
+      return;
+    }
+
+    showMessage(data.error || 'Unable to add item to cart.', 'error');
+  } catch (error) {
+    console.error('Error:', error);
+    showMessage('Error adding item to cart.', 'error');
+  }
+}
+
+/* UPDATE CART COUNT FROM API */
+async function updateCartCount() {
+  try {
+    const response = await fetch(`${API_URL}/cart`, {
+      method: 'GET',
+      credentials: 'include'
+    });
+
+    if (response.ok) {
+      const data = await response.json();
+      const count = data.count || 0;
+      document.getElementById('cart-count').textContent = count;
+      return;
+    }
+    
+    // If not logged in, show 0
+    document.getElementById('cart-count').textContent = '0';
+  } catch (error) {
+    console.error('Error fetching cart:', error);
+    document.getElementById('cart-count').textContent = '0';
+  }
+}
+
+/* SHOW MESSAGE NOTIFICATION */
+function showMessage(message, type) {
+  const messageDiv = document.createElement('div');
+  messageDiv.style.cssText = `
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 20px;
+    background: ${type === 'success' ? '#10b981' : '#ef4444'};
+    color: white;
+    border-radius: 8px;
+    z-index: 9999;
+    font-weight: bold;
+  `;
+  messageDiv.textContent = message;
+  document.body.appendChild(messageDiv);
+  
+  setTimeout(() => {
+    messageDiv.remove();
+  }, 3000);
+}
+
+// Update cart count on page load
+let currentOrderSummary = null;
+
+function getStoredOrderSummary() {
+  // Order summary is loaded from API in loadLastOrderSummary()
+  return currentOrderSummary;
+}
+
+function getSelectedDeliveryOption() {
+  const selected = document.querySelector('input[name="deliveryOption"]:checked');
+  return selected ? selected.value : localStorage.getItem('selectedDeliveryOption') || 'restaurant';
+}
+
+function handleDeliveryOptionChange() {
+  const selected = getSelectedDeliveryOption();
+  if (!selected) return;
+  localStorage.setItem('selectedDeliveryOption', selected);
+  if (currentOrderSummary) {
+    currentOrderSummary.delivery_option = selected;
+  }
+  closePopup();
+}
+
+function saveDeliveryOption() {
+  const selected = getSelectedDeliveryOption();
+  if (!selected) return;
+  localStorage.setItem('selectedDeliveryOption', selected);
+  if (currentOrderSummary) {
+    currentOrderSummary.delivery_option = selected;
+  }
+}
+
+function loadSelectedDeliveryOption() {
+  const stored = localStorage.getItem('selectedDeliveryOption');
+  if (!stored) return;
+
+  // Small delay to ensure DOM is ready
+  setTimeout(() => {
+    const radio = document.querySelector(`input[name="deliveryOption"][value="${stored}"]`);
+    if (radio) {
+      radio.checked = true;
+      // Trigger change event to update any dependent logic
+      radio.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+  }, 10);
+}
+
+function formatDeliveryOption(value) {
+  const option = String(value || '').trim().toLowerCase();
+  if (!option) return 'Restaurant';
+  if (option.includes('restaurant')) return 'Restaurant';
+  if (option.includes('delivery') || option.includes('partner')) return 'Delivery Partner';
+  return option.charAt(0).toUpperCase() + option.slice(1);
+}
+
+async function loadLastOrderSummary() {
+  try {
+    const response = await fetch(`${API_URL}/orders`, {
+      method: 'GET',
+      credentials: 'include'
+    });
+
+    if (response.ok) {
+      const data = await response.json();
+      const orders = data.orders || [];
+      if (orders.length > 0) {
+        currentOrderSummary = orders[0];
+        const storedOption = localStorage.getItem('selectedDeliveryOption');
+        if (storedOption && !currentOrderSummary.delivery_option && !currentOrderSummary.deliveryOption) {
+          currentOrderSummary.delivery_option = storedOption;
+        }
+        // Items are already parsed in the API response
+        if (new URLSearchParams(window.location.search).get('showSummary') === '1') {
+          showOrderSummary();
+        }
+        return;
+      }
+    }
+
+    const storedSummary = getStoredOrderSummary();
+    if (storedSummary) {
+      currentOrderSummary = storedSummary;
+      if (new URLSearchParams(window.location.search).get('showSummary') === '1') {
+        showOrderSummary();
+      }
+    }
+  } catch (error) {
+    console.error('Error loading order summary:', error);
+    const storedSummary = getStoredOrderSummary();
+    if (storedSummary) {
+      currentOrderSummary = storedSummary;
+      if (new URLSearchParams(window.location.search).get('showSummary') === '1') {
+        showOrderSummary();
+      }
+    }
+  }
+}
+
+function parseOrderItems(order) {
+  if (!order || !order.items) {
+    return [];
+  }
+
+  try {
+    return typeof order.items === 'string' ? JSON.parse(order.items) : order.items;
+  } catch (error) {
+    console.warn('Could not parse order items:', error);
+    return [];
+  }
+}
+
+function renderLastOrderSummary(order) {
+  const summaryContainer = document.getElementById('lastOrderSummary');
+  if (!summaryContainer) return;
+
+  const items = Array.isArray(order.items) ? order.items : parseOrderItems(order);
+  const itemList = items.map(item => {
+    const quantity = Number(item.quantity || 1);
+    const price = Number(item.price || 0);
+    const total = price * quantity;
+    return `
+      <tr>
+        <td>${item.product_name}</td>
+        <td>${quantity}</td>
+        <td>₹${price.toFixed(2)}</td>
+        <td>₹${total.toFixed(2)}</td>
+      </tr>
+    `;
+  }).join('');
+
+  const subtotal = items.reduce((sum,item) => sum + (Number(item.price || 0) * Number(item.quantity || 1)), 0);
+  const delivery = Number(order.delivery_charge || 0);
+  const grandTotal = Number(order.total_amount || subtotal + delivery);
+
+  summaryContainer.innerHTML = `
+    <h2>Latest Order Summary</h2>
+    <div><strong>Customer:</strong> ${order.customer_name || order.customer_email || 'N/A'}</div>
+    <div><strong>Phone:</strong> ${order.phone || 'N/A'}</div>
+    <div><strong>Address:</strong> ${order.address || 'N/A'}</div>
+    <div><strong>Order Number:</strong> ${order.order_number || 'N/A'}</div>
+    <div><strong>Order Source:</strong> ${formatDeliveryOption(order.delivery_option || order.deliveryOption || localStorage.getItem('selectedDeliveryOption') || 'restaurant')}</div>
+    <table class="summary-table">
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Qty</th>
+          <th>Unit Price</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${itemList || '<tr><td colspan="4">No items available.</td></tr>'}
+      </tbody>
+      <tfoot>
+        <tr class="summary-total-row">
+          <td colspan="3">Subtotal</td>
+          <td>₹${subtotal.toFixed(2)}</td>
+        </tr>
+        <tr class="summary-total-row">
+          <td colspan="3">Delivery Charges</td>
+          <td>₹${delivery.toFixed(2)}</td>
+        </tr>
+        <tr class="summary-total-row">
+          <td colspan="3">Grand Total</td>
+          <td>₹${grandTotal.toFixed(2)}</td>
+        </tr>
+      </tfoot>
+    </table>
+    <div class="summary-footer">
+      <button class="order-summary-btn" onclick="showOrderSummary()">View PDF Summary</button>
+    </div>
+  `;
+  summaryContainer.style.display = 'block';
+}
+
+async function showOrderSummary() {
+  const modal = document.getElementById('order-summary-modal');
+  modal.style.display = 'flex';
+
+  if (!currentOrderSummary) {
+    await loadLastOrderSummary();
+  }
+
+  const details = document.getElementById('order-summary-details');
+
+  if (!currentOrderSummary) {
+    details.innerHTML = '<p style="text-align: center; color: #666; font-size: 16px;">No order summary available. Please place an order first.</p>';
+    return;
+  }
+
+  const items = currentOrderSummary.items || [];
+  
+  const itemRows = items.map(item => {
+    const qty = Number(item.quantity || 1);
+    const price = Number(item.price || 0);
+    const total = price * qty;
+    return `
+      <tr>
+        <td>${item.product_name}</td>
+        <td>${qty}</td>
+        <td>₹${price.toFixed(2)}</td>
+        <td>₹${total.toFixed(2)}</td>
+      </tr>`;
+  }).join('');
+  
+  // Use stored values from database instead of recalculating
+  const subtotal = Number(currentOrderSummary.subtotal || 0);
+  const delivery = Number(currentOrderSummary.delivery || 0);
+  const grandTotal = Number(currentOrderSummary.total || 0);
+
+  details.innerHTML = `
+    <div style="margin-bottom: 20px; text-align: center; border-bottom: 2px solid #f97316; padding-bottom: 15px;">
+      <h2 style="margin: 0; font-size: 24px; color: #000;">Order ID: ${currentOrderSummary.order_number || currentOrderSummary.orderNumber || 'N/A'}</h2>
+    </div>
+    
+    <div style="margin-bottom: 20px;">
+      <h3 style="color: #000; border-bottom: 2px solid #f97316; padding-bottom: 8px; margin-bottom: 12px;">Customer Details</h3>
+      <div style="display: grid; gap: 8px;">
+        <div><strong>Name:</strong> ${currentOrderSummary.customer_name || currentOrderSummary.customerName || currentOrderSummary.customer_email || 'N/A'}</div>
+        <div><strong>Phone Number:</strong> ${currentOrderSummary.phone || 'N/A'}</div>
+        <div><strong>Address:</strong> ${currentOrderSummary.address || 'N/A'}</div>
+        <div><strong>Payment Method:</strong> ${currentOrderSummary.paymentMethod || currentOrderSummary.payment_method || 'N/A'}</div>
+      <div><strong>Order Source:</strong> ${formatDeliveryOption(currentOrderSummary.delivery_option || currentOrderSummary.deliveryOption || localStorage.getItem('selectedDeliveryOption') || 'restaurant')}</div>
+    </div>
+    
+    <div style="margin-bottom: 20px;">
+      <h3 style="color: #000; border-bottom: 2px solid #f97316; padding-bottom: 8px; margin-bottom: 12px;">Billing Details</h3>
+      <table class="summary-table" style="width: 100%; border-collapse: collapse;">
+        <thead>
+          <tr style="background: #000; color: white;">
+            <th style="padding: 12px; text-align: left; border: 1px solid #ddd;">Item</th>
+            <th style="padding: 12px; text-align: left; border: 1px solid #ddd;">Quantity</th>
+            <th style="padding: 12px; text-align: right; border: 1px solid #ddd;">Unit Price</th>
+            <th style="padding: 12px; text-align: right; border: 1px solid #ddd;">Subtotal</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${itemRows || '<tr><td colspan="4" style="padding: 12px; text-align: center; border: 1px solid #ddd;">No items available.</td></tr>'}
+        </tbody>
+      </table>
+    </div>
+    
+    <div style="background: #f5f5f5; padding: 15px; border-radius: 8px;">
+      <h3 style="color: #000; margin-top: 0; margin-bottom: 12px;">Order Summary</h3>
+      <div style="display: flex; justify-content: space-between; margin-bottom: 8px; border-bottom: 1px solid #ddd; padding-bottom: 8px;">
+        <span><strong>Subtotal:</strong></span>
+        <span>₹${subtotal.toFixed(2)}</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; margin-bottom: 12px; border-bottom: 1px solid #ddd; padding-bottom: 8px;">
+        <span><strong>Delivery Charges:</strong></span>
+        <span>₹${delivery.toFixed(2)}</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; border-top: 2px solid #f97316; padding-top: 12px;">
+        <span style="font-size: 16px; font-weight: bold;">Grand Total:</span>
+        <span style="font-size: 18px; font-weight: bold; color: #f97316;">₹${grandTotal.toFixed(2)}</span>
+      </div>
+    </div>
+  `;
+}
+
+function closeOrderSummary() {
+  document.getElementById('order-summary-modal').style.display = 'none';
+}
+
+loadSelectedDeliveryOption();
+  updateCartCount();
+  loadLastOrderSummary();
+  filterAll();
+
+function downloadOrderSummaryPDF(orderSummary = currentOrderSummary) {
+  if (!orderSummary) {
+    alert('No order summary available to download.');
+    return;
+  }
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+  let y = 15;
+  
+  // Color scheme matching modal design
+  const colors = {
+    headerBg: [248, 250, 252],    // #f8fafc
+    headerText: [17, 24, 39],     // #111827
+    border: [229, 231, 235],      // #e5e7eb
+    totalBg: [249, 250, 251],     // #f9fafb
+    text: [0, 0, 0],
+    primary: [37, 99, 235]        // #2563eb
+  };
+
+  // Helper function to draw section box
+  function drawSectionBox(title, label, startY) {
+    doc.setDrawColor(colors.border[0], colors.border[1], colors.border[2]);
+    doc.setFillColor(colors.headerBg[0], colors.headerBg[1], colors.headerBg[2]);
+    doc.rect(14, startY, 182, 7, 'F');
+    
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(11);
+    doc.setTextColor(colors.headerText[0], colors.headerText[1], colors.headerText[2]);
+    doc.text(label, 17, startY + 5);
+    return startY + 10;
+  }
+
+  // ===== HEADER =====
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(20);
+  doc.setTextColor(colors.text[0], colors.text[1], colors.text[2]);
+  doc.text('Order Invoice', 105, y, { align: 'center' });
+  y += 12;
+
+  // ===== ORDER ID SECTION =====
+  doc.setFillColor(colors.headerBg[0], colors.headerBg[1], colors.headerBg[2]);
+  doc.rect(14, y, 182, 7, 'F');
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(11);
+  doc.text('Order ID', 17, y + 5);
+  
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(14);
+  doc.setTextColor(colors.primary[0], colors.primary[1], colors.primary[2]);
+  doc.text(`${orderSummary.order_number || orderSummary.orderNumber || 'N/A'}`, 100, y + 5);
+  y += 12;
+
+  // ===== CUSTOMER DETAILS =====
+  y = drawSectionBox('Customer Details', 'Customer Details', y);
+  
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(10);
+  doc.setTextColor(colors.text[0], colors.text[1], colors.text[2]);
+  
+  const customerInfo = [
+    [`Name:`, `${orderSummary.customer_name || orderSummary.customerName || orderSummary.customer_email || 'N/A'}`],
+    [`Phone:`, `${orderSummary.phone || 'N/A'}`],
+    [`Address:`, `${orderSummary.address || 'N/A'}`],
+    [`Payment:`, `${orderSummary.paymentMethod || orderSummary.payment_method || 'N/A'}`],
+    [`Source:`, `${formatDeliveryOption(orderSummary.delivery_option || orderSummary.deliveryOption || localStorage.getItem('selectedDeliveryOption') || 'restaurant')}`]
+  ];
+  
+  customerInfo.forEach(([label, value]) => {
+    doc.setFont('helvetica', 'bold');
+    doc.text(label, 17, y);
+    doc.setFont('helvetica', 'normal');
+    doc.text(value, 45, y);
+    y += 6;
+  });
+  
+  y += 5;
+
+  // ===== BILLING TABLE =====
+  y = drawSectionBox('Billing Details', 'Billing Details', y);
+  
+  const items = parseOrderItems(orderSummary);
+  let subtotal = 0;
+
+  // Table header
+  const tableTop = y;
+  doc.setFillColor(colors.headerBg[0], colors.headerBg[1], colors.headerBg[2]);
+  doc.setDrawColor(colors.border[0], colors.border[1], colors.border[2]);
+  doc.rect(14, y, 182, 6, 'F');
+  
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(9);
+  doc.setTextColor(colors.headerText[0], colors.headerText[1], colors.headerText[2]);
+  doc.text('Item', 17, y + 4);
+  doc.text('Qty', 130, y + 4);
+  doc.text('Price', 155, y + 4);
+  doc.text('Subtotal', 175, y + 4, { align: 'right' });
+  
+  y += 8;
+  const tableStart = y;
+
+  // Table content
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(9);
+  doc.setTextColor(colors.text[0], colors.text[1], colors.text[2]);
+  
+  items.forEach((item, index) => {
+    if (y > 260) {
+      doc.addPage();
+      y = 15;
+    }
+
+    const qty = Number(item.quantity || 1);
+    const price = Number(item.price || 0);
+    const itemTotal = price * qty;
+    subtotal += itemTotal;
+
+    // Alternating row background
+    if (index % 2 === 0) {
+      doc.setFillColor(255, 255, 255);
+    } else {
+      doc.setFillColor(249, 250, 251);
+    }
+    doc.rect(14, y - 3, 182, 5, 'F');
+
+    doc.text(item.product_name.substring(0, 35), 17, y);
+    doc.text(qty.toString(), 130, y);
+    doc.text(`Rs. ${price.toFixed(2)}`, 155, y);
+    doc.text(`Rs. ${itemTotal.toFixed(2)}`, 192, y, { align: 'right' });
+    
+    y += 6;
+  });
+
+  // Table border
+  doc.setDrawColor(colors.border[0], colors.border[1], colors.border[2]);
+  doc.rect(14, tableStart - 8, 182, y - tableStart + 5);
+  
+  y += 8;
+
+  // ===== ORDER SUMMARY =====
+  y = drawSectionBox('Order Summary', 'Order Summary', y);
+  
+  const delivery = subtotal >= 499 ? 0 : 99;
+  const grandTotal = subtotal + delivery;
+
+  // Subtotal and Delivery
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(10);
+  doc.text('Subtotal:', 17, y);
+  doc.text(`Rs. ${subtotal.toFixed(2)}`, 192, y, { align: 'right' });
+  y += 6;
+  
+  doc.text('Delivery Charges:', 17, y);
+  doc.text(`Rs. ${delivery.toFixed(2)}`, 192, y, { align: 'right' });
+  y += 8;
+
+  // Grand Total (highlighted)
+  doc.setFillColor(colors.totalBg[0], colors.totalBg[1], colors.totalBg[2]);
+  doc.rect(14, y - 3, 182, 7, 'F');
+  
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(11);
+  doc.text('Grand Total:', 17, y + 2);
+  doc.text(`Rs. ${grandTotal.toFixed(2)}`, 192, y + 2, { align: 'right' });
+  
+  y += 15;
+
+  // ===== FOOTER =====
+  doc.setFont('helvetica', 'italic');
+  doc.setFontSize(9);
+  doc.setTextColor(100, 100, 100);
+  doc.text('Thank you for ordering from Legacy Spicy!', 105, y, { align: 'center' });
+
+  doc.save(`order-summary-${orderSummary.order_number || orderSummary.orderNumber || 'order'}.pdf`);
+}
+
+    function showRegister() {
+        document.querySelector('.login-form').style.display='none';
+        document.querySelector('.register-form').style.display='block';
+    }
+
+    function showLogin() {
+        document.querySelector('.register-form').style.display='none';
+        document.querySelector('.login-form').style.display='block';
+    }
+
+    function closePopup(){
+        const fav = document.getElementById("favPopup");
+        if (fav) {
+            fav.style.display = "none";
+        }
+        const deliveryModal = document.getElementById('delivery-option-modal');
+        if (deliveryModal) {
+            deliveryModal.style.display = 'none';
+        }
+    }
+
+    // Track Order Functions
+    async function openTrackOrderModal() {
+        const modal = document.getElementById('trackOrderModal');
+        modal.style.display = 'block';
+        await loadTrackingOrders();
+    }
+
+    function closeTrackOrderModal() {
+        document.getElementById('trackOrderModal').style.display = 'none';
+    }
+
+    // Delivery Option Functions
+    function openDeliveryOptionModal() {
+        // Load previously selected option
+        const savedOption = localStorage.getItem('selectedDeliveryOption') || 'restaurant';
+        const radio = document.querySelector(`input[name="deliveryOption"][value="${savedOption}"]`);
+        if (radio) {
+            radio.checked = true;
+        }
+        document.getElementById('delivery-option-modal').style.display = 'block';
+    }
+
+    function closeDeliveryOptionModal() {
+        document.getElementById('delivery-option-modal').style.display = 'none';
+    }
+
+    function saveDeliveryOption() {
+        const selected = document.querySelector('input[name="deliveryOption"]:checked');
+        if (selected) {
+            localStorage.setItem('selectedDeliveryOption', selected.value);
+            closeDeliveryOptionModal();
+            // Redirect to cart or checkout
+            window.location.href = 'cart.html';
+        }
+    }
+
+    async function loadTrackingOrders() {
+        try {
+            const response = await fetch('/api/orders', {
+                method: 'GET',
+                credentials: 'include'
+            });
+
+            if (response.status === 401) {
+                document.getElementById('trackOrderContent').innerHTML = `
+                    <div style="text-align: center; padding: 40px;">
+                        <p style="font-size: 16px; color: #666;">Please <a href="login.html" style="color: #2563eb; text-decoration: none;">login</a> to track your orders.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            if (!response.ok) throw new Error('Failed to load orders');
+            
+            const data = await response.json();
+            const orders = Array.isArray(data) ? data : (data.orders || []);
+
+            if (orders.length === 0) {
+                document.getElementById('trackOrderContent').innerHTML = `
+                    <div style="text-align: center; padding: 40px;">
+                        <p style="font-size: 16px; color: #666;">You haven't placed any orders yet.</p>
+                        <p style="font-size: 14px; color: #999; margin-top: 10px;">Start exploring our delicious menu and place your first order!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            displayTrackingOrders(orders);
+        } catch (error) {
+            document.getElementById('trackOrderContent').innerHTML = `
+                <div style="text-align: center; padding: 40px;">
+                    <p style="font-size: 14px; color: #f97316;">Error loading orders: ${error.message}</p>
+                </div>
+            `;
+        }
+    }
+
+    function displayTrackingOrders(orders) {
+        const content = document.getElementById('trackOrderContent');
+        let html = `
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; min-width: 960px; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); table-layout: auto;">
+                    <thead style="background: #000000; color: white;">
+                        <tr>
+                            <th style="padding: 15px; text-align: left; font-weight: 600; font-size: 14px;">ID</th>
+                            <th style="padding: 15px; text-align: left; font-weight: 600; font-size: 14px;">Order ID</th>
+                            <th style="padding: 15px; text-align: left; font-weight: 600; font-size: 14px;">Items</th>
+                            <th style="padding: 15px; text-align: left; font-weight: 600; font-size: 14px;">Qty</th>
+                            <th style="padding: 15px; text-align: left; font-weight: 600; font-size: 14px;">Total</th>
+                            <th style="padding: 15px; text-align: left; font-weight: 600; font-size: 14px;">Date</th>
+                            <th style="padding: 15px; text-align: left; font-weight: 600; font-size: 14px;">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+        `;
+
+        orders.forEach((order, index) => {
+            const items = order.items || [];
+            const statusColor = getStatusColor(order.order_status);
+            const itemNames = items.map(item => `<div style="margin-bottom: 4px;">${item.product_name}</div>`).join('');
+            const itemQtys = items.map(item => `<div style="margin-bottom: 4px;">x${item.quantity}</div>`).join('');
+
+            html += `
+                        <tr style="border-bottom: 1px solid #e5e7eb;">
+                            <td style="padding: 12px 15px; vertical-align: top; white-space: nowrap;">${order.id}</td>
+                            <td style="padding: 12px 15px; vertical-align: top; white-space: nowrap;"><strong>${order.order_number || order.id}</strong></td>
+                            <td style="padding: 12px 15px; font-size: 13px; color: #666; vertical-align: top; word-break: break-word;">${itemNames}</td>
+                            <td style="padding: 12px 15px; font-size: 13px; color: #666; vertical-align: top; white-space: nowrap;">${itemQtys}</td>
+                            <td style="padding: 12px 15px; font-weight: bold; color: #f97316; vertical-align: top; white-space: nowrap;">₹${parseFloat(order.total || 0).toFixed(2)}</td>
+                            <td style="padding: 12px 15px; font-size: 13px; color: #666; vertical-align: top; white-space: nowrap;">${new Date(order.created_at).toLocaleDateString()}</td>
+                            <td style="padding: 12px 15px; vertical-align: top; white-space: nowrap;">
+                                <span style="display: inline-block; padding: 6px 12px; background: ${statusColor}; color: white; border-radius: 4px; font-size: 12px; font-weight: 600; text-transform: uppercase;">${order.order_status || 'Received'}</span>
+                            </td>
+                        </tr>
+            `;
+        });
+
+        html += `
+                    </tbody>
+                </table>
+            </div>
+        `;
+
+        content.innerHTML = html;
+    }
+
+    function getStatusColor(status) {
+        const statusLower = status.toLowerCase();
+        if (statusLower === 'preparing' || statusLower === 'received') return '#f97316';
+        if (statusLower === 'out for delivery') return '#3b82f6';
+        if (statusLower === 'delivered') return '#10b981';
+        return '#999';
+    }
+
+    function getStatusEmoji(status) {
+        const statusLower = status.toLowerCase();
+        if (statusLower === 'preparing' || statusLower === 'received') return '👨‍🍳';
+        if (statusLower === 'out for delivery') return '🚚';
+        if (statusLower === 'delivered') return '✅';
+        return '📦';
+    }
+
+    // Close modal when clicking outside
+    document.addEventListener('click', function(event) {
+        const modal = document.getElementById('trackOrderModal');
+        if (event.target === modal) {
+            closeTrackOrderModal();
+        }
+    });
+</script>
+<footer class="footer">
+  <div class="footer-content">
+
+    <div class="footer-section left">
+  <h3>All Service Available</h3>
+  <p><i class="fa-solid fa-phone"></i> +91 6474525474</p>
+  <p><i class="fa-solid fa-phone"></i> +91 67584625474</p>
+  <p><i class="fa-solid fa-envelope"></i> Foodopia@gmail.com</p>
+</div>
+
+<div class="footer-section center">
+  <h3>Address</h3>
+  <p>
+    <i class="fa-solid fa-location-dot"></i>
+    Legacy Spicy,<br>
+    Vijaynagar ,<br>
+    Bengaluru - 560026,<br>
+    Karnataka , INDIA
+  </p>
+</div>
+
+<div class="footer-section right">
+  <h3>Feedback</h3>
+  <a href="feedback.html" class="feedback-btn">Give Feedback</a>
+</div>
+</div>
+
+  <div class="footer-bottom">
+    North indian  • South indian • Fast Food • Dessert
+  </div> 
+</footer>
+<!-- Favorite Orders Popup -->
+<div id="favPopup" class="popup">
+  <div class="popup-content">
+    <span class="close" onclick="closePopup()">&times;</span>
+    <h2>🚚 Select your delivery option</h2>
+    <p style="margin-bottom:18px; color:#4b5563;">Choose whether you'd like to pick up from the restaurant or get it delivered by our partner.</p>
+
+    <div class="fav-items radio-options">
+      <label class="radio-card">
+        <input type="radio" name="deliveryOption" value="restaurant" onchange="handleDeliveryOptionChange()">
+        <img src="restaurant.jpg" alt="Restaurant Pickup">
+        <p>Restaurant Pickup</p>
+      </label>
+      <label class="radio-card">
+        <input type="radio" name="deliveryOption" value="delivery" onchange="handleDeliveryOptionChange()">
+        <img src="deliverypatner.jpg" alt="Delivery Partner">
+        <p>Delivery Partner</p>
+      </label>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

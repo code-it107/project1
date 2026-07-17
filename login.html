@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <title>Login | Legacy Spicy</title>
+    <script>
+      // Redirect from file:// to localhost:5000
+      if (window.location.protocol === 'file:') {
+        window.location.href = 'http://localhost:5000/login';
+      }
+    </script>
+    <style>
+        * {
+            margin: 0; padding: 0; box-sizing: border-box; font-family: Arial,sans-serif;
+        }
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(circle at top, rgba(255,255,255,0.05), transparent 35%),
+                        linear-gradient(135deg, rgba(44,44,84,0.8), rgba(118,75,162,0.8));
+        }
+        /* Video Background */
+        #bgVideo {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            object-fit: cover; z-index: -2;
+            filter: brightness(0.7) saturate(1.1);
+        }
+        #bgVideo::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(10, 10, 20, 0.25);
+        }
+        /* Container */
+        .container {
+            background: transparent;
+            width: 460px;
+            max-width: 95%;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 0 35px rgba(0,0,0,0.22);
+            animation: popIn 0.8s ease forwards;
+            transform: translateY(20px);
+        }
+        .login-form {
+            background: rgba(255,255,255,0.16);
+            border: 1px solid rgba(255,255,255,0.35);
+            border-radius: 24px;
+            padding: 36px 34px;
+            box-shadow: 0 18px 45px rgba(0,0,0,0.15);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+        h2 {
+            text-align: center; color:#2c2c54;
+            margin-bottom:12px; font-size:26px;
+        }
+        p {
+            text-align:center; color:#555;
+            margin-bottom:22px; font-size:15px;
+        }
+        input {
+            width:100%; padding:15px; margin:10px 0;
+            border-radius:10px; border:1px solid rgba(255,255,255,0.6); background: rgba(255,255,255,0.72); font-size:15px;
+        }
+        input:focus {
+            outline: none;
+            border-color: rgba(118,75,162,0.7);
+            box-shadow: 0 0 0 3px rgba(118,75,162,0.12);
+        }
+        button {
+            width:100%; padding:15px; background:#2c2c54; color:white;
+            border:none; border-radius:10px; font-size:17px; cursor:pointer; margin-top:12px;
+        }
+        button:hover {background:#1e1e3f; transform: translateY(-1px);}
+        .toggle {
+            text-align:center; margin-top:18px; font-size:15px;
+        }
+        .toggle a {
+            animation: glowLink 2.6s ease-in-out infinite alternate;
+        }
+        @keyframes popIn {
+            from { opacity: 0; transform: translateY(40px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes glowLink {
+            from { color: #2c2c54; text-shadow: 0 0 0px rgba(99, 102, 241, 0.0); }
+            to { color: #764ba2; text-shadow: 0 0 14px rgba(118, 75, 162, 0.4); }
+        }
+        .toggle a {
+            color:#2c2c54; font-weight:bold; cursor:pointer; text-decoration:none;
+        }
+        .toggle a:hover {text-decoration:underline;}
+        .action-row {
+            display:flex;
+            gap:12px;
+            justify-content:center;
+            margin-top:18px;
+            flex-wrap:wrap;
+        }
+        .secondary-button {
+            width:auto;
+            min-width:120px;
+            padding:12px 16px;
+            border:none;
+            background:#f97316;
+            color:white;
+            border-radius:8px;
+            font-weight:600;
+            cursor:pointer;
+            transition:background 0.2s ease;
+        }
+        .secondary-button:hover {
+            background:#ea580c;
+        }
+        .message {
+            display:none;
+            margin-top:12px;
+            text-align:center;
+            font-size:14px;
+        }
+        .register-form {
+            display:none;
+            margin-top:22px;
+            padding-top:20px;
+            border-top:1px solid rgba(44,44,84,0.12);
+        }
+        .register-form h3 {
+            text-align:center;
+            margin-bottom:18px;
+            color:#2c2c54;
+        }
+    </style>
+</head>
+<body>
+
+<video autoplay muted loop id="bgVideo">
+    <source src="recipy.mp4.mp4#t=0.5" type="video/mp4">
+    Your browser does not support HTML5 video.
+</video>
+
+<div class="container">
+
+    <!-- LOGIN FORM -->
+    <div class="login-form">
+        <h2>Legacy Spicy</h2>
+        <p>Login to your account</p>
+
+        <form id="loginForm">
+            <input type="email" id="loginEmail" name="email" placeholder="Email Address" required>
+            <input type="password" id="loginPassword" name="password" placeholder="Password" required>
+            <button type="submit">Login</button>
+        </form>
+
+        <div id="loginMessage" class="message"></div>
+
+        <div class="action-row">
+            <button type="button" class="secondary-button" onclick="window.location.href='/admin-login.html'">Admin</button>
+            <button type="button" class="secondary-button" onclick="window.location.href='registry.html'">Register</button>
+        </div>
+
+        <div class="toggle">
+            Forgot your password? <a href="forgot.html">Reset here</a>
+        </div>
+
+        <div class="register-form" id="registerFormContainer">
+            <h3>Create an account</h3>
+            <form id="registerForm">
+                <input type="text" id="registerName" name="full_name" placeholder="Full Name" required>
+                <input type="email" id="registerEmail" name="email" placeholder="Email Address" required>
+                <input type="tel" id="registerPhone" name="phone" placeholder="Phone Number" required maxlength="10">
+                <input type="password" id="registerPassword" name="password" placeholder="Password" required>
+                <input type="password" id="registerConfirmPassword" name="confirm_password" placeholder="Confirm Password" required>
+                <button type="submit">Create Account</button>
+                <button type="button" class="secondary-button" onclick="showLoginForm()">Back to Login</button>
+            </form>
+            <div id="registerMessage" class="message"></div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    const API_URL = '';
+
+    function showRegisterForm() {
+        document.querySelector('.login-form').style.display = 'none';
+        document.getElementById('registerFormContainer').style.display = 'block';
+    }
+
+    function showLoginForm() {
+        document.getElementById('registerFormContainer').style.display = 'none';
+        document.querySelector('.login-form').style.display = 'block';
+    }
+
+    function showMessage(elementId, text, type) {
+        const element = document.getElementById(elementId);
+        element.textContent = text;
+        element.style.color = type === 'error' ? '#b00020' : '#0a7d20';
+        element.style.display = text ? 'block' : 'none';
+    }
+
+    // Validation functions
+    function validateName(name) {
+        return name.length > 2;
+    }
+
+    function validatePhone(phone) {
+        return /^\d{10}$/.test(phone);
+    }
+
+    function validatePassword(password) {
+        const hasUpper = /[A-Z]/.test(password);
+        const hasLower = /[a-z]/.test(password);
+        const hasSpecial = /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password);
+        return password.length >= 8 && hasUpper && hasLower && hasSpecial;
+    }
+
+    function validateEmail(email) {
+        const gmailRegex = /^.+@gmail\.(.com|.in)$/;
+        return gmailRegex.test(email.toLowerCase());
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async function(event) {
+        event.preventDefault();
+        showMessage('loginMessage', '', '');
+
+        const email = document.getElementById('loginEmail').value.trim();
+        const password = document.getElementById('loginPassword').value;
+
+        try {
+            const response = await fetch(`${API_URL}/api/login`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password })
+            });
+
+            const data = await response.json();
+            if (!response.ok) {
+                showMessage('loginMessage', data.error || 'Login failed', 'error');
+                return;
+            }
+            // Mark the popup to show on the next index page load.
+            localStorage.setItem('showLoginPopup', 'true');
+            sessionStorage.setItem('user_email', email);
+            window.location.href = '/index.html';
+        } catch (error) {
+            showMessage('loginMessage', 'Unable to login. Please try again.', 'error');
+        }
+    });
+
+    document.getElementById('registerForm').addEventListener('submit', async function(event) {
+        event.preventDefault();
+        showMessage('registerMessage', '', '');
+
+        const full_name = document.getElementById('registerName').value.trim();
+        const email = document.getElementById('registerEmail').value.trim().toLowerCase();
+        const phone = document.getElementById('registerPhone').value.trim();
+        const password = document.getElementById('registerPassword').value;
+        const confirm_password = document.getElementById('registerConfirmPassword').value;
+
+        if (password !== confirm_password) {
+            showMessage('registerMessage', 'Passwords do not match', 'error');
+            return;
+        }
+
+        try {
+            const response = await fetch(`${API_URL}/api/register`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ full_name, email, phone, password, confirm_password })
+            });
+            const data = await response.json();
+            if (!response.ok) {
+                showMessage('registerMessage', data.error || 'Registration failed', 'error');
+                return;
+            }
+            showMessage('registerMessage', 'Registration successful. You can now login.', 'success');
+            showLoginForm();
+        } catch (error) {
+            showMessage('registerMessage', 'Unable to register. Please try again.', 'error');
+        }
+    });
+</script>
+
+</body>
+</html>

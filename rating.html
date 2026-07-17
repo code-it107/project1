@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Order Confirmed | Legacy Spicy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    // Redirect from file:// to localhost:5000
+    if (window.location.protocol === 'file:') {
+      window.location.href = 'http://localhost:5000/rating';
+    }
+  </script>
+
+  <style>
+    * {
+      margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at top, rgba(255,255,255,0.05), transparent 35%),
+                  linear-gradient(135deg, rgba(44,44,84,0.8), rgba(118,75,162,0.8));
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(10, 10, 20, 0.25);
+      z-index: -1;
+    }
+
+    /* Video Background */
+    #bgVideo {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+      filter: brightness(0.7) saturate(1.1);
+    }
+
+    .success-container {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.35);
+      max-width: 380px;
+      padding: 25px 30px;
+      border-radius: 24px;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.15);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      animation: popIn 0.8s ease forwards;
+      transform: translateY(20px);
+      text-align: center;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(40px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+
+
+    .success-icon {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 12px;
+      background: #10b981;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      color: white;
+      animation: bounce 0.6s ease-out;
+    }
+
+    @keyframes bounce {
+      0% {
+        transform: scale(0);
+      }
+      50% {
+        transform: scale(1.2);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    h1 {
+      color: #2c2c54;
+      margin-bottom: 8px;
+      font-size: 24px;
+    }
+
+    .order-number {
+      background: #f9f3f0;
+      padding: 12px;
+      border-radius: 10px;
+      margin: 12px 0;
+      border-left: 4px solid #f97316;
+    }
+
+    .order-number p {
+      color: #555;
+      font-size: 12px;
+      margin: 3px 0;
+    }
+
+    .order-number strong {
+      color: #2c2c54;
+      font-size: 16px;
+      display: block;
+      margin: 3px 0 0 0;
+    }
+
+    .order-summary {
+      background: #f9f3f0;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 12px 0;
+      text-align: left;
+      border: 1px solid rgba(249, 115, 22, 0.2);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(44, 44, 84, 0.1);
+      font-size: 13px;
+    }
+
+    .summary-row:last-child {
+      border-bottom: none;
+      font-weight: bold;
+      color: #2c2c54;
+      font-size: 14px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(44, 44, 84, 0.1);
+    }
+
+    .summary-row span {
+      color: #555;
+    }
+
+    .rating-section {
+      margin: 12px 0;
+    }
+
+    .rating-section h3 {
+      color: #2c2c54;
+      font-size: 14px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .stars {
+      font-size: 26px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .star-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #ddd;
+      font-size: 26px;
+      transition: all 0.2s;
+    }
+
+    .star-btn:hover,
+    .star-btn.active {
+      color: #f97316;
+      transform: scale(1.2);
+    }
+
+    textarea {
+      display: none;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: bold;
+    }
+
+    .btn-submit {
+      background: #2c2c54;
+      color: white;
+    }
+
+    .btn-submit:hover {
+      background: #1e1e3f;
+      transform: translateY(-1px);
+    }
+
+    .btn-home {
+      background: #f97316;
+      color: white;
+      border: none;
+    }
+
+    .btn-home:hover {
+      background: #ea580c;
+    }
+
+    .loading {
+      display: none;
+      color: #666;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+
+    .success-msg {
+      display: none;
+      background: #d1fae5;
+      color: #065f46;
+      padding: 8px;
+      border-radius: 8px;
+      margin-top: 8px;
+      border-left: 4px solid #10b981;
+      font-size: 12px;
+    }
+  </style>
+</head>
+
+<body>
+  <video autoplay muted loop id="bgVideo">
+    <source src="recipy.mp4.mp4#t=0.5" type="video/mp4">
+    Your browser does not support HTML5 video.
+  </video>
+
+  <div class="success-container">
+    <h1>Order Confirmed!</h1>
+    <p style="color: #555; margin-bottom: 10px; font-size: 13px;">Thank you for your order</p>
+
+    <div class="order-number">
+      <p>Order Number</p>
+      <strong id="order-id">---</strong>
+    </div>
+
+    <div class="order-summary">
+      <div class="summary-row">
+        <span>Amount Paid:</span>
+        <span id="order-amount">₹0</span>
+      </div>
+      <div class="summary-row">
+        <span>Estimated Delivery</span>
+        <span>30-45 minutes</span>
+      </div>
+      <div class="summary-row">
+        <span>Status</span>
+        <span style="color: #2c2c54; font-weight: bold;">Confirmed</span>
+      </div>
+    </div>
+
+    <div class="rating-section">
+      <h3>Rate your order</h3>
+      <div class="stars" id="stars-container">
+        <button class="star-btn" data-rating="1">★</button>
+        <button class="star-btn" data-rating="2">★</button>
+        <button class="star-btn" data-rating="3">★</button>
+        <button class="star-btn" data-rating="4">★</button>
+        <button class="star-btn" data-rating="5">★</button>
+      </div>
+    </div>
+
+    <div class="success-msg" id="success-msg">
+      ✓ Rating submitted successfully!
+    </div>
+
+    <div class="loading" id="loading">
+      Submitting rating...
+    </div>
+
+    <div class="button-group">
+      <button class="btn-submit" onclick="submitRating()">Submit Rating</button>
+      <button class="btn-home" onclick="goHome()">Back to Home</button>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = "/api";
+    let selectedRating = 0;
+
+    // Initialize page with order details from URL
+    window.onload = function() {
+      const params = new URLSearchParams(window.location.search);
+      const orderId = params.get('orderId');
+      const amount = params.get('amount');
+      const orderNumber = params.get('orderNumber');
+
+      if (orderNumber) {
+        document.getElementById('order-id').innerText = orderNumber;
+      }
+
+      if (amount) {
+        document.getElementById('order-amount').innerText = '₹' + amount;
+      }
+
+      // Setup star rating
+      const starButtons = document.querySelectorAll('.star-btn');
+      starButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+          selectedRating = this.dataset.rating;
+          starButtons.forEach((b, index) => {
+            if (index < selectedRating) {
+              b.classList.add('active');
+            } else {
+              b.classList.remove('active');
+            }
+          });
+        });
+
+        btn.addEventListener('mouseover', function() {
+          starButtons.forEach((b, index) => {
+            if (index < this.dataset.rating) {
+              b.style.color = '#f97316';
+            } else {
+              b.style.color = '#ddd';
+            }
+          });
+        });
+      });
+
+      document.getElementById('stars-container').addEventListener('mouseleave', function() {
+        starButtons.forEach((b, index) => {
+          if (index < selectedRating) {
+            b.classList.add('active');
+          } else {
+            b.classList.remove('active');
+          }
+        });
+      });
+    };
+
+    async function submitRating() {
+      const orderNumber = document.getElementById('order-id').innerText;
+      const loading = document.getElementById('loading');
+      const successMsg = document.getElementById('success-msg');
+
+      if (!selectedRating) {
+        alert('Please select a rating!');
+        return;
+      }
+
+      loading.style.display = 'block';
+
+      try {
+        const response = await fetch(`${API_URL}/feedback`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            order_number: orderNumber,
+            rating: selectedRating
+          })
+        });
+
+        if (!response.ok) {
+          const errorData = await response.json().catch(() => ({}));
+          throw new Error(errorData.error || 'Failed to submit rating');
+        }
+
+        loading.style.display = 'none';
+        successMsg.style.display = 'block';
+
+        setTimeout(() => {
+          goHome();
+        }, 2000);
+      } catch (error) {
+        loading.style.display = 'none';
+        alert('Error submitting rating: ' + error.message);
+        console.error('Error:', error);
+      }
+    }
+
+    function goHome() {
+      // Clear session
+      sessionStorage.removeItem('orderId');
+      sessionStorage.removeItem('orderNumber');
+      sessionStorage.removeItem('totalAmount');
+      window.location.href = 'index.html';
+    }
+  </script>
+</body>
+
+</html>

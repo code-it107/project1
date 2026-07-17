@@ -1,0 +1,397 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>UPI Payment | Legacy Spicy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  font-family: 'Poppins', Arial, sans-serif;
+  color: #102A43;
+  background: #EFF6FF;
+  --surface: rgba(255,255,255,0.9);
+  --border: rgba(255,255,255,0.8);
+  --shadow: 0 18px 40px rgba(15, 23, 43, 0.08);
+  --accent: #2563EB;
+  --warn: #F97316;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Poppins', Arial, sans-serif;
+  background: linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 55%, #FEFBFF 100%);
+  color: #102A43;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.16), transparent 22%),
+              radial-gradient(circle at 85% 12%, rgba(249, 115, 22, 0.14), transparent 18%),
+              radial-gradient(circle at 50% 90%, rgba(34, 197, 94, 0.1), transparent 28%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.page-wrap {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 0 0 40px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 28px;
+  margin-top: 20px;
+  border-radius: 24px;
+  background: #000;
+  color: #fff;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.22);
+}
+
+header .logo {
+  font-size: 1.6rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+header .logo span:first-child { color: #fff; }
+header .logo span:last-child { color: var(--warn); }
+
+.header-btn {
+  padding: 12px 24px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: #0F172A;
+  background: #F8FAFC;
+  font-weight: 700;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.header-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px rgba(37, 99, 235, 0.08);
+  background: #E2E8F0;
+}
+
+.upi-box {
+  max-width: 520px;
+  margin: 28px auto 0;
+  padding: 32px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(16px);
+  text-align: center;
+}
+
+.upi-box h3 {
+  color: var(--warn);
+  margin-bottom: 10px;
+}
+
+.upi-box img {
+  width: 240px;
+  height: 240px;
+  margin: 20px auto;
+  border: 2px solid var(--warn);
+  border-radius: 18px;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.upi-box img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 20px 40px rgba(249, 115, 22, 0.22);
+}
+
+.amount {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 10px 0;
+}
+
+.timer {
+  font-weight: 700;
+  color: var(--warn);
+  margin-bottom: 15px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 18px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.25s ease, filter 0.25s ease, box-shadow 0.25s ease;
+}
+
+.confirm-btn {
+  background: #000;
+  color: #fff;
+}
+
+.confirm-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: 0 18px 32px rgba(0, 0, 0, 0.18);
+}
+
+.cancel-btn {
+  background: var(--warn);
+  color: #fff;
+}
+
+.cancel-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: 0 18px 32px rgba(249, 115, 22, 0.22);
+}
+
+footer {
+  max-width: 1120px;
+  margin: 32px auto 0;
+  padding: 18px 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  color: #334155;
+}
+
+@media (max-width: 760px) {
+  .page-wrap, .upi-box, footer { width: calc(100% - 24px); margin-left: auto; margin-right: auto; }
+  .header-btn { padding: 12px 18px; }
+}
+</style>
+</head>
+
+<body onload="loadUPI()">
+
+<div class="page-wrap">
+  <header>
+    <div class="logo"><span>Legacy</span><span>Spicy</span></div>
+    <a href="checkout.html" class="header-btn">Back to Checkout</a>
+  </header>
+
+  <div class="upi-box">
+
+  <h3>Scan & Pay with UPI</h3>
+
+  <div id="upi-link" class="upi-link">
+    <img id="upi-qr" src="upi.jpg" alt="UPI Payment QR Code">
+  </div>
+
+  <p class="amount">Amount to Pay: ₹<span id="upi-amount">0</span></p>
+  <p class="timer">Time Left: <span id="countdown">05:00</span></p>
+
+  <button class="confirm-btn" onclick="confirmPayment()">Confirm Payment</button>
+  <button class="cancel-btn" onclick="cancelPayment()">Cancel Payment</button>
+
+</div>
+
+<footer>
+  North Indian Food • South Indian • Dessert • Fast Food
+</footer>
+</div>
+
+<script>
+const API_URL = "/api";
+
+async function loadUPI(){
+  try {
+    // Get order info from sessionStorage (set in checkout.html)
+    const totalAmount = sessionStorage.getItem('totalAmount');
+    const orderId = sessionStorage.getItem('orderId');
+    const orderNumber = sessionStorage.getItem('orderNumber');
+
+    if(!totalAmount || !orderId){
+      alert("Invalid payment session. Please try checkout again.");
+      window.location.href = "checkout.html";
+      return;
+    }
+
+    document.getElementById("upi-amount").innerText = totalAmount;
+
+    // Use static UPI image from upi.png
+    document.getElementById("upi-qr").src = "upi.png";
+    
+    // Keep the QR code display only; do not open a custom UPI protocol automatically.
+    document.getElementById("upi-link").removeAttribute('href');
+    document.getElementById("upi-link").setAttribute('title', 'Scan this QR code with your UPI app to pay');
+
+    startTimer();
+  } catch (error) {
+    console.error('Error loading UPI:', error);
+    alert("Error loading payment. Please try again.");
+  }
+}
+
+/* 5-minute timer */
+function startTimer(){
+  let timeLeft = 300;
+  const countdown = document.getElementById("countdown");
+
+  const timer = setInterval(()=>{
+    let min = Math.floor(timeLeft / 60);
+    let sec = timeLeft % 60;
+
+    countdown.innerText =
+      (min<10?"0":"")+min + ":" + (sec<10?"0":"")+sec;
+
+    timeLeft--;
+
+    if(timeLeft < 0){
+      clearInterval(timer);
+      alert("Payment time expired!");
+      window.location.href = "checkout.html";
+    }
+  },1000);
+}
+
+/* ✅ UPDATED: Confirm payment and update order status */
+async function confirmPayment(){
+  if(confirm("Have you completed the UPI payment?")){
+    const orderId = sessionStorage.getItem('orderId');
+    const orderNumber = sessionStorage.getItem('orderNumber');
+    const amount = document.getElementById("upi-amount").innerText;
+
+    const guestOrder = !sessionStorage.getItem('userEmail') || (orderId && orderId.startsWith('guest-'));
+
+  if(guestOrder){
+    showToast('Payment Successful! ✅');
+    const phoneNumber = "918867792569";
+    const message = encodeURIComponent(
+      `Hi 👋 I've completed the UPI payment of ₹${amount} for *Legacy Spicy*. Order ID: ${orderNumber} 📸`
+    );
+    window.open(`https://wa.me/${phoneNumber}?text=${message}`, "_blank");
+
+    setTimeout(() => {
+      window.location.href = `rating.html?orderId=${orderId}&amount=${amount}&orderNumber=${orderNumber}`;
+    }, 1500);
+    return;
+  }
+
+  try {
+      // Update order payment status to completed
+      const response = await fetch(`${API_URL}/orders/${orderId}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ 
+          payment_status: 'completed',
+          order_status: 'confirmed'
+        })
+      });
+
+      if(response.ok){
+        // Save completed order summary for index page and pending rating prompt
+        const email = sessionStorage.getItem('userEmail') || '';
+        if(email){
+          const pendingKey = `pendingOrderSummary_${email}`;
+          const lastKey = `lastOrderSummary_${email}`;
+          const pendingSummary = localStorage.getItem(pendingKey);
+          if(pendingSummary){
+            localStorage.setItem(lastKey, pendingSummary);
+            localStorage.removeItem(pendingKey);
+          }
+          localStorage.setItem(`pendingRating_${email}`, JSON.stringify({orderId, orderNumber, totalAmount: amount}));
+        }
+
+        // Show success and redirect to rating page
+        showToast('Payment Successful! ✅');
+        
+        // Send WhatsApp notification
+        const phoneNumber = "918867792569";
+        const message = encodeURIComponent(
+          `Hi 👋 I've completed the UPI payment of ₹${amount} for *Legacy Spicy*. Order ID: ${orderNumber} 📸`
+        );
+        window.open(`https://wa.me/${phoneNumber}?text=${message}`, "_blank");
+
+        // Redirect to rating page
+        setTimeout(() => {
+          window.location.href = `rating.html?orderId=${orderId}&amount=${amount}&orderNumber=${orderNumber}`;
+        }, 1500);
+      } else {
+        alert("Failed to update order status");
+      }
+    } catch (error) {
+      console.error('Error updating order:', error);
+      alert("Error processing payment: " + error.message);
+    }
+  }
+}
+
+function cancelPayment(){
+  if(confirm("Cancel payment? Order will be marked as failed.")){
+    const orderId = sessionStorage.getItem('orderId');
+    const guestOrder = !sessionStorage.getItem('userEmail') || (orderId && orderId.startsWith('guest-'));
+
+    if(guestOrder){
+      sessionStorage.removeItem('orderId');
+      sessionStorage.removeItem('orderNumber');
+      sessionStorage.removeItem('totalAmount');
+      window.location.href = "checkout.html";
+      return;
+    }
+
+    // Mark order as failed
+    fetch(`${API_URL}/orders/${orderId}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({ 
+        payment_status: 'failed',
+        order_status: 'cancelled'
+      })
+    }).then(() => {
+      // Clear sessionStorage
+      sessionStorage.removeItem('orderId');
+      sessionStorage.removeItem('orderNumber');
+      sessionStorage.removeItem('totalAmount');
+      window.location.href = "checkout.html";
+    }).catch(error => {
+      console.error('Error:', error);
+      window.location.href = "checkout.html";
+    });
+  }
+}
+function showToast(message) {
+  const toast = document.createElement('div');
+  toast.style.cssText = `
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #27ae60;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    animation: slideIn 0.3s ease;
+    z-index: 1000;
+    font-weight: bold;
+  `;
+  toast.innerHTML = message;
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 3000);
+}
+</script>
+
+</body>
+</html>

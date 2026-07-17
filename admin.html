@@ -1,0 +1,1326 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <title>Admin Dashboard | Legacy Spicy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f5f5;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        /* HEADER */
+        .header {
+            background: #000000;
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-info p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        .logout-btn {
+            background: #f97316;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: #ea580c;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(249, 115, 22, 0.4);
+        }
+
+        /* CONTENT */
+        .content {
+            padding: 30px;
+        }
+
+        /* STATS */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #000000 0%, #333333 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+            background: linear-gradient(135deg, #111111 0%, #444444 100%);
+        }
+
+        .feedback-card {
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+        }
+
+        .feedback-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.12);
+            background: #ffffff;
+        }
+
+        .partner-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f9fafb 100%);
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .partner-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+            border-color: #f97316;
+        }
+
+        .partner-card h3 {
+            margin: 0 0 10px 0;
+            color: #000000;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .partner-info {
+            font-size: 14px;
+            color: #666;
+            margin: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .partner-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .status-available {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .connect-btn {
+            width: 100%;
+            margin-top: 14px;
+            padding: 10px 14px;
+            border: none;
+            border-radius: 10px;
+            background: #2563eb;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .connect-btn:hover:not(:disabled) {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        .connect-btn:disabled {
+            background: #94a3b8;
+            cursor: default;
+        }
+
+        .connect-btn.connected {
+            background: #10b981;
+        }
+
+        .partner-action {
+            margin-top: 16px;
+        }
+
+        .status-busy {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .status-ondelivery {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .partner-rating {
+            color: #f59e0b;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        .stat-card h3 {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+
+        .stat-card .number {
+            font-size: 28px;
+            font-weight: bold;
+            color: #f97316;
+        }
+
+        /* TABS */
+        .tabs {
+            display: flex;
+            gap: 20px;
+            border-bottom: 2px solid #e5e7eb;
+            margin-bottom: 30px;
+        }
+
+        .tab-btn {
+            padding: 12px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            color: #f97316;
+            border-bottom-color: #f97316;
+        }
+
+        .tab-btn:hover {
+            color: #f97316;
+        }
+
+        /* TAB CONTENT */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* SEARCH BAR */
+        .search-bar {
+            margin-bottom: 20px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        /* TABLE */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        .data-table thead {
+            background: #000000;
+            color: white;
+        }
+
+        .data-table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .data-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .data-table tbody tr:hover {
+            background: #f9f9f9;
+        }
+
+        /* BUTTONS */
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .action-buttons .btn {
+            min-width: 72px;
+            white-space: nowrap;
+        }
+
+        .btn {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-edit {
+            background: #f97316;
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background: #ea580c;
+            transform: translateY(-1px);
+        }
+
+        .btn-edit-order {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-edit-order:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        .btn-delete {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: #dc2626;
+            transform: translateY(-1px);
+        }
+
+        .btn-view {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-view:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        /* MESSAGE */
+        .message {
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .message.success {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+
+        .message.error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        /* LOADING */
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #999;
+        }
+
+        .spinner {
+            display: inline-block;
+            border: 3px solid #e5e7eb;
+            border-top-color: #f97316;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 0.6s linear infinite;
+            margin-bottom: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* EMPTY STATE */
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            background: #000000;
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            font-size: 18px;
+        }
+
+        .modal-header button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .modal-body form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .modal-body label {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .modal-body input {
+            padding: 10px;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .modal-body input:readonly {
+            background: #f5f5f5;
+            cursor: not-allowed;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .button-group button {
+            flex: 1;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- HEADER -->
+    <div class="header">
+        <div class="logo" style="font-size: 24px; font-weight: bold; color: white;">Legacy<span style="color:#f97316">Spicy</span></div>
+        <div class="user-info">
+            <p id="adminName">Admin Dashboard</p>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+        <!-- STATS -->
+        <div class="stats">
+            <div class="stat-card">
+                <h3>Total Orders</h3>
+                <div class="number" id="totalOrders">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Total Users</h3>
+                <div class="number" id="totalUsers">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Total Revenue</h3>
+                <div class="number" id="totalRevenue">₹0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Total Ratings</h3>
+                <div class="number" id="totalFeedback">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Total Customer Feedback</h3>
+                <div class="number" id="totalCustomerFeedback">0</div>
+            </div>
+        </div>
+
+        <!-- MESSAGE -->
+        <div id="message"></div>
+
+        <!-- TABS -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('orders', this)">📦 Orders</button>
+            <button class="tab-btn" onclick="switchTab('users', this)">👥 Users</button>
+            <button class="tab-btn" onclick="switchTab('feedback', this)">⭐ Ratings</button>
+            <button class="tab-btn" onclick="switchTab('customerFeedback', this)">💬 Customer Feedback</button>
+            <button class="tab-btn" onclick="switchTab('deliveryPartners', this)">🚚 Delivery Partners</button>
+        </div>
+
+        <!-- ORDERS TAB -->
+        <div id="orders" class="tab-content active">
+            <h2 style="margin-bottom: 20px;">📦 Order Management</h2>
+            <div class="search-bar">
+                <input type="text" id="orderSearch" placeholder="Search by order number, customer name, or phone..." onkeyup="filterOrders()">
+            </div>
+            <div id="ordersLoading" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Loading orders...</p>
+            </div>
+            <table class="data-table" id="ordersTable" style="display: none;">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Order</th>
+                        <th>Customer</th>
+                        <th>Phone</th>
+                        <th>Source</th>
+                        <th>Total</th>
+                        <th>Payment Method</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="ordersBody"></tbody>
+            </table>
+            <div id="ordersEmpty" class="empty-state" style="display: none;">No orders found</div>
+        </div>
+
+        <!-- USERS TAB -->
+        <div id="users" class="tab-content">
+            <h2 style="margin-bottom: 20px;">👥 User Management</h2>
+            <div class="search-bar">
+                <input type="text" id="userSearch" placeholder="Search by name or email..." onkeyup="filterUsers()">
+            </div>
+            <div id="usersLoading" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Loading users...</p>
+            </div>
+            <table class="data-table" id="usersTable" style="display: none;">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Password</th>
+                        <th>Orders</th>
+                        <th>Joined</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="usersBody"></tbody>
+            </table>
+            <div id="usersEmpty" class="empty-state" style="display: none;">No users found</div>
+        </div>
+
+        <!-- RATINGS TAB -->
+        <div id="feedback" class="tab-content">
+            <h2 style="margin-bottom: 20px;">⭐ Customer Ratings</h2>
+            <div class="search-bar">
+                <input type="text" id="feedbackSearch" placeholder="Search feedback by order number or rating..." onkeyup="filterFeedback()">
+            </div>
+            <div id="feedbackLoading" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Loading feedback...</p>
+            </div>
+            <div id="feedbackContainer" style="display: none;"></div>
+            <div id="feedbackEmpty" class="empty-state" style="display: none;">No feedback found</div>
+        </div>
+
+        <!-- CUSTOMER FEEDBACK TAB -->
+        <div id="customerFeedback" class="tab-content">
+            <h2 style="margin-bottom: 20px;">💬 Customer Feedback</h2>
+            <div class="search-bar">
+                <input type="text" id="customerFeedbackSearch" placeholder="Search feedback by name, email or message..." onkeyup="filterCustomerFeedback()">
+            </div>
+            <div id="customerFeedbackLoading" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Loading customer feedback...</p>
+            </div>
+            <table class="data-table" id="customerFeedbackTable" style="display: none;">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Customer Name</th>
+                        <th>Email</th>
+                        <th>Feedback Text</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="customerFeedbackBody"></tbody>
+            </table>
+            <div id="customerFeedbackEmpty" class="empty-state" style="display: none;">No customer feedback found</div>
+        </div>
+
+        <!-- DELIVERY PARTNERS TAB -->
+        <div id="deliveryPartners" class="tab-content">
+            <h2 style="margin-bottom: 20px;">🚚 Delivery Partners</h2>
+            <div id="deliveryPartnersLoading" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Loading delivery partners...</p>
+            </div>
+            <div id="deliveryPartnersContainer" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+                <!-- Delivery partner cards will be loaded here -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- EDIT USER MODAL -->
+<div id="editUserModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>✏️ Edit User</h2>
+            <button onclick="closeEditUserModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="editUserForm" onsubmit="saveUserChanges(event)">
+                <div>
+                    <label>ID:</label>
+                    <input type="text" id="editUserId" readonly>
+                </div>
+                <div>
+                    <label>Full Name:</label>
+                    <input type="text" id="editUserName" required>
+                </div>
+                <div>
+                    <label>Phone:</label>
+                    <input type="text" id="editUserPhone" required>
+                </div>
+                <div>
+                    <label>Password:</label>
+                    <input type="password" id="editUserPassword" placeholder="Leave empty to keep current password">
+                </div>
+                <div class="button-group">
+                    <button type="button" class="btn btn-delete" onclick="closeEditUserModal()">Cancel</button>
+                    <button type="submit" class="btn btn-edit">Update</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- EDIT ORDER STATUS MODAL -->
+<div id="editOrderStatusModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>📋 Update Order Status</h2>
+            <button onclick="closeEditStatusModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="editOrderStatusForm" onsubmit="saveOrderStatus(event)">
+                <input type="hidden" id="editOrderId">
+                
+                <div>
+                    <label>Order Status:</label>
+                    <select id="editOrderStatus" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px;">
+                        <option value="received">Received</option>
+                        <option value="preparing">Food is Preparing</option>
+                        <option value="out for delivery">Out of Delivery</option>
+                        <option value="delivered">Delivered</option>
+                    </select>
+                </div>
+                
+                <div class="button-group" style="margin-top: 20px;">
+                    <button type="button" class="btn btn-delete" onclick="closeEditStatusModal()">Cancel</button>
+                    <button type="submit" class="btn btn-edit">Update Status</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    const BASE_URL = window.location.origin && window.location.origin !== 'null' ? window.location.origin : 'http://localhost:5000';
+    const API_URL = `${BASE_URL}/api`;
+    
+    let allOrders = [];
+    let allUsers = [];
+    let allFeedback = [];
+    let allCustomerFeedback = [];
+
+    // Initialize
+    window.addEventListener('DOMContentLoaded', async () => {
+        if (!await checkAdminSession()) {
+            window.location.href = `${BASE_URL}/admin-login.html`;
+            return;
+        }
+        loadAllData();
+    });
+
+    async function checkAdminSession() {
+        try {
+            const response = await fetch(`${API_URL}/admin/users`, {
+                method: 'GET',
+                credentials: 'include'
+            });
+            return response.ok;
+        } catch {
+            return false;
+        }
+    }
+
+    async function loadAllData() {
+        await loadOrders();
+        await loadUsers();
+        await loadFeedback();
+        await loadCustomerFeedback();
+        await loadDeliveryPartners();
+        updateStats();
+    }
+
+    async function loadOrders() {
+        document.getElementById('ordersLoading').style.display = 'block';
+        document.getElementById('ordersTable').style.display = 'none';
+        document.getElementById('ordersEmpty').style.display = 'none';
+
+        try {
+            const response = await fetch(`${API_URL}/admin/orders`, {
+                method: 'GET',
+                credentials: 'include'
+            });
+            
+            if (!response.ok) throw new Error('Failed to load orders');
+            
+            const data = await response.json();
+            allOrders = data.orders || [];
+            displayOrders(allOrders);
+        } catch (error) {
+            showMessage('Error loading orders: ' + error.message, 'error');
+            document.getElementById('ordersEmpty').style.display = 'block';
+        } finally {
+            document.getElementById('ordersLoading').style.display = 'none';
+        }
+    }
+
+    function displayOrders(orders) {
+        const tbody = document.getElementById('ordersBody');
+        tbody.innerHTML = '';
+
+        if (orders.length === 0) {
+            document.getElementById('ordersTable').style.display = 'none';
+            document.getElementById('ordersEmpty').style.display = 'block';
+            return;
+        }
+
+        orders.forEach((order, index) => {
+            const statusColor = getOrderStatusColor(order.order_status);
+            const row = tbody.insertRow();
+            row.innerHTML = `
+                <td>${order.id}</td>
+                <td><strong>${order.order_number || order.id}</strong></td>
+                <td>${order.customer_name || 'N/A'}</td>
+                <td>${order.phone || 'N/A'}</td>
+                <td>${formatOrderSource(order)}</td>
+                <td>₹${parseFloat(order.total || 0).toFixed(2)}</td>
+                <td><span style="padding: 4px 8px; background: #fef3c7; border-radius: 4px; font-size: 12px; text-transform: uppercase; font-weight: 600;">${order.payment_method || 'N/A'}</span></td>
+                <td><span style="padding: 6px 12px; background: ${statusColor}; color: white; border-radius: 4px; font-size: 12px; font-weight: 600; text-transform: uppercase; display: inline-block;">${order.order_status || 'Received'}</span></td>
+                <td>${new Date(order.created_at).toLocaleDateString()}</td>
+                <td>
+                    <div class="action-buttons">
+                        <button class="btn btn-edit" onclick="openEditStatusModal(${order.id}, '${order.order_status || 'received'}')">📋 Status</button>
+                        <span style="padding: 6px 12px; background: #2563eb; color: white; border-radius: 4px; font-size: 12px; font-weight: 600; text-transform: uppercase; display: inline-block; cursor: pointer;" onclick="window.location.href='edit_order.html?id=${order.id}'">✏️ Edit</span>
+                        <button class="btn btn-delete" onclick="deleteOrder(${order.id})">🗑️ Delete</button>
+                    </div>
+                </td>
+            `;
+        });
+
+        document.getElementById('ordersTable').style.display = 'table';
+    }
+
+    function formatOrderSource(order) {
+        const rawSource = order.delivery_option || order.order_source || order.source || order.assigned_to || '';
+        const source = String(rawSource).trim().toLowerCase();
+        if (!source) return 'Restaurant';
+        if (source.includes('restaurant')) return 'Restaurant';
+        if (source.includes('delivery') || source.includes('partner')) return 'Delivery Partner';
+        return source.charAt(0).toUpperCase() + source.slice(1);
+    }
+
+    function getOrderStatusColor(status) {
+        const statusLower = (status || 'received').toLowerCase();
+        if (statusLower === 'received') return '#f97316';
+        if (statusLower === 'preparing') return '#f97316';
+        if (statusLower === 'out for delivery') return '#3b82f6';
+        if (statusLower === 'delivered') return '#10b981';
+        return '#999';
+    }
+
+    async function loadUsers() {
+        document.getElementById('usersLoading').style.display = 'block';
+        document.getElementById('usersTable').style.display = 'none';
+        document.getElementById('usersEmpty').style.display = 'none';
+
+        try {
+            const response = await fetch(`${API_URL}/admin/users`, {
+                method: 'GET',
+                credentials: 'include'
+            });
+            
+            if (!response.ok) throw new Error('Failed to load users');
+            
+            const data = await response.json();
+            allUsers = data.users || [];
+            displayUsers(allUsers);
+        } catch (error) {
+            showMessage('Error loading users: ' + error.message, 'error');
+            document.getElementById('usersEmpty').style.display = 'block';
+        } finally {
+            document.getElementById('usersLoading').style.display = 'none';
+        }
+    }
+
+    function displayUsers(users) {
+        const tbody = document.getElementById('usersBody');
+        tbody.innerHTML = '';
+
+        if (users.length === 0) {
+            document.getElementById('usersTable').style.display = 'none';
+            document.getElementById('usersEmpty').style.display = 'block';
+            return;
+        }
+
+        users.forEach((user, index) => {
+            const row = tbody.insertRow();
+            row.innerHTML = `
+                <td>${user.id}</td>
+                <td>${user.full_name || 'N/A'}</td>
+                <td>${user.email || 'N/A'}</td>
+                <td>${user.phone || 'N/A'}</td>
+                <td><span style="font-size: 12px; color: #666;">***</span></td>
+                <td>${user.orders_count || 0}</td>
+                <td>${new Date(user.created_at).toLocaleDateString()}</td>
+                <td>
+                    <button class="btn btn-edit" onclick="editUser(${user.id}, '${user.full_name}', '${user.phone}')">✏️ Edit</button>
+                    <button class="btn btn-delete" onclick="deleteUser(${user.id})">🗑️ Delete</button>
+                </td>
+            `;
+        });
+
+        document.getElementById('usersTable').style.display = 'table';
+    }
+
+    async function loadFeedback() {
+        document.getElementById('feedbackLoading').style.display = 'block';
+        document.getElementById('feedbackContainer').style.display = 'none';
+        document.getElementById('feedbackEmpty').style.display = 'none';
+
+        try {
+            const response = await fetch(`${API_URL}/feedback`, {
+                method: 'GET',
+                credentials: 'include'
+            });
+            
+            if (!response.ok) throw new Error('Failed to load feedback');
+            
+            allFeedback = await response.json();
+            displayFeedback(allFeedback);
+        } catch (error) {
+            showMessage('Error loading feedback: ' + error.message, 'error');
+            document.getElementById('feedbackEmpty').style.display = 'block';
+        } finally {
+            document.getElementById('feedbackLoading').style.display = 'none';
+        }
+    }
+
+    function displayFeedback(feedback) {
+        const container = document.getElementById('feedbackContainer');
+        container.innerHTML = '';
+
+        const ratingItems = feedback.filter(item => hasRating(item));
+
+        if (ratingItems.length === 0) {
+            document.getElementById('feedbackContainer').style.display = 'none';
+            document.getElementById('feedbackEmpty').style.display = 'block';
+            return;
+        }
+
+        ratingItems.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'feedback-card';
+            card.style.cssText = 'background: #f9f9f9; padding: 15px; border-radius: 8px; margin-bottom: 15px; border-left: 4px solid #f97316;';
+            card.innerHTML = `
+                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 10px;">
+                    <div>
+                        <strong>Order #${item.order_number || 'N/A'}</strong>
+                        <div style="font-size: 13px; color: #666;">Rating: ${'⭐'.repeat(item.rating || 0)}</div>
+                        ${item.feedback_text ? `<div style="font-size: 13px; color: #444; margin-top: 8px;">“${escapeHtml(item.feedback_text)}”</div>` : ''}
+                    </div>
+                    <button class="btn btn-delete" onclick="deleteFeedback(${item.id})">🗑️</button>
+                </div>
+                <small style="color: #999;">${new Date(item.created_at).toLocaleDateString()}</small>
+            `;
+            container.appendChild(card);
+        });
+
+        document.getElementById('feedbackContainer').style.display = 'block';
+    }
+
+    async function loadCustomerFeedback() {
+        document.getElementById('customerFeedbackLoading').style.display = 'block';
+        document.getElementById('customerFeedbackTable').style.display = 'none';
+        document.getElementById('customerFeedbackEmpty').style.display = 'none';
+
+        try {
+            const response = await fetch(`${API_URL}/feedback`, {
+                method: 'GET',
+                credentials: 'include'
+            });
+            
+            if (!response.ok) throw new Error('Failed to load customer feedback');
+            
+            const feedbackData = await response.json();
+            allCustomerFeedback = feedbackData.filter(item => item.feedback_text && item.feedback_text.trim() !== '');
+            displayCustomerFeedback(allCustomerFeedback);
+        } catch (error) {
+            showMessage('Error loading customer feedback: ' + error.message, 'error');
+            document.getElementById('customerFeedbackEmpty').style.display = 'block';
+        } finally {
+            document.getElementById('customerFeedbackLoading').style.display = 'none';
+        }
+    }
+
+    function displayCustomerFeedback(feedback) {
+        const tbody = document.getElementById('customerFeedbackBody');
+        tbody.innerHTML = '';
+
+        if (feedback.length === 0) {
+            document.getElementById('customerFeedbackTable').style.display = 'none';
+            document.getElementById('customerFeedbackEmpty').style.display = 'block';
+            return;
+        }
+
+        feedback.forEach((item, index) => {
+            const row = tbody.insertRow();
+            row.innerHTML = `
+                <td>${index + 1}</td>
+                <td>${item.customer_name || 'N/A'}</td>
+                <td>${item.customer_email || 'N/A'}</td>
+                <td style="max-width: 250px; word-wrap: break-word;">${item.feedback_text || 'N/A'}</td>
+                <td>${new Date(item.created_at).toLocaleDateString()}</td>
+                <td>
+                    <button class="btn btn-delete" onclick="deleteCustomerFeedback(${item.id})">🗑️ Delete</button>
+                </td>
+            `;
+        });
+
+        document.getElementById('customerFeedbackTable').style.display = 'table';
+    }
+
+    function filterCustomerFeedback() {
+        const query = document.getElementById('customerFeedbackSearch').value.toLowerCase();
+        const filtered = allCustomerFeedback.filter(item =>
+            String(item.customer_name || '').toLowerCase().includes(query) ||
+            String(item.customer_email || '').toLowerCase().includes(query) ||
+            String(item.feedback_text || '').toLowerCase().includes(query)
+        );
+        displayCustomerFeedback(filtered);
+    }
+
+    function hasRating(item) {
+        const rating = Number(item.rating);
+        return !Number.isNaN(rating) && rating > 0;
+    }
+
+    function hasCustomerFeedback(item) {
+        return Boolean(item.feedback_text && item.feedback_text.trim() !== '');
+    }
+
+    function isRatingOnly(item) {
+        return hasRating(item) && !hasCustomerFeedback(item);
+    }
+
+    function escapeHtml(text) {
+        const map = {
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#039;'
+        };
+        return String(text).replace(/[&<>"']/g, function(m) { return map[m]; });
+    }
+
+    async function deleteCustomerFeedback(id) {
+        if (!confirm('Are you sure you want to delete this feedback?')) return;
+
+        try {
+            const response = await fetch(`${API_URL}/feedback/${id}`, {
+                method: 'DELETE',
+                credentials: 'include'
+            });
+
+            if (!response.ok) throw new Error('Failed to delete feedback');
+            
+            showMessage('Feedback deleted successfully', 'success');
+            await loadFeedback();
+            await loadCustomerFeedback();
+            updateStats();
+        } catch (error) {
+            showMessage('Error deleting feedback: ' + error.message, 'error');
+        }
+    }
+
+    async function loadDeliveryPartners() {
+        document.getElementById('deliveryPartnersLoading').style.display = 'block';
+        document.getElementById('deliveryPartnersContainer').style.display = 'none';
+
+        try {
+            const response = await fetch(`${API_URL}/delivery-partners`, {
+                method: 'GET',
+                credentials: 'include'
+            });
+            
+            if (!response.ok) throw new Error('Failed to load delivery partners');
+            
+            const partners = await response.json();
+            displayDeliveryPartners(partners);
+        } catch (error) {
+            showMessage('Error loading delivery partners: ' + error.message, 'error');
+            document.getElementById('deliveryPartnersContainer').innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #666;">Unable to load delivery partners</p>';
+        } finally {
+            document.getElementById('deliveryPartnersLoading').style.display = 'none';
+        }
+    }
+
+    function displayDeliveryPartners(partners) {
+        const container = document.getElementById('deliveryPartnersContainer');
+        container.innerHTML = '';
+
+        partners.forEach((partner) => {
+            const statusClass = `status-${partner.status.toLowerCase().replace(' ', '')}`;
+            const statusLower = partner.status.toLowerCase();
+            const isUnavailable = statusLower === 'on delivery' || statusLower === 'busy';
+            const buttonDisabled = isUnavailable ? 'disabled' : '';
+            const buttonText = isUnavailable ? 'Unavailable' : 'Connect';
+
+            const card = document.createElement('div');
+            card.className = 'partner-card';
+            card.innerHTML = `
+                <h3>🚚 ${partner.name}</h3>
+                <div class="partner-info">
+                    <i class="fas fa-phone"></i>
+                    <span>${partner.phone}</span>
+                </div>
+                <div class="partner-info">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Available</span>
+                </div>
+                <div class="partner-info">
+                    <i class="fas fa-box"></i>
+                    <span>${partner.deliveries_today} deliveries today</span>
+                </div>
+                <div class="partner-status ${statusClass}">${partner.status}</div>
+                <div class="partner-rating">⭐ ${partner.rating}/5.0</div>
+                <div class="partner-action">
+                    <button class="connect-btn" type="button" onclick="connectPartner(this)" ${buttonDisabled}>${buttonText}</button>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+
+        container.style.display = 'grid';
+    }
+
+    function switchTab(tabName, button) {
+        document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        
+        document.getElementById(tabName).classList.add('active');
+        if (button) button.classList.add('active');
+    }
+
+    function connectPartner(button) {
+        if (!button || button.disabled) return;
+        button.disabled = true;
+        button.textContent = 'Connecting...';
+        button.classList.remove('connected');
+
+        setTimeout(() => {
+            button.textContent = 'Connected';
+            button.classList.add('connected');
+            button.disabled = true;
+        }, 3000);
+    }
+
+    function filterOrders() {
+        const query = document.getElementById('orderSearch').value.toLowerCase();
+        const filtered = allOrders.filter(order => 
+            String(order.order_number || '').toLowerCase().includes(query) ||
+            String(order.customer_name || '').toLowerCase().includes(query) ||
+            String(order.phone || '').toLowerCase().includes(query)
+        );
+        displayOrders(filtered);
+    }
+
+    function filterUsers() {
+        const query = document.getElementById('userSearch').value.toLowerCase();
+        const filtered = allUsers.filter(user =>
+            String(user.full_name || '').toLowerCase().includes(query) ||
+            String(user.email || '').toLowerCase().includes(query)
+        );
+        displayUsers(filtered);
+    }
+
+    function filterFeedback() {
+        const query = document.getElementById('feedbackSearch').value.toLowerCase();
+        const filtered = allFeedback.filter(item =>
+            String(item.order_number || '').toLowerCase().includes(query) ||
+            String(item.rating || '').toLowerCase().includes(query) ||
+            String(item.feedback_text || '').toLowerCase().includes(query)
+        );
+        displayFeedback(filtered);
+    }
+
+    function editUser(id, name, phone) {
+        document.getElementById('editUserId').value = id;
+        document.getElementById('editUserName').value = name;
+        document.getElementById('editUserPhone').value = phone;
+        document.getElementById('editUserModal').classList.add('show');
+    }
+
+    function closeEditUserModal() {
+        document.getElementById('editUserModal').classList.remove('show');
+    }
+
+    async function saveUserChanges(event) {
+        event.preventDefault();
+        const id = document.getElementById('editUserId').value;
+        const name = document.getElementById('editUserName').value.trim();
+        const phone = document.getElementById('editUserPhone').value.trim();
+        const password = document.getElementById('editUserPassword').value.trim();
+
+        if (!name || !phone) {
+            showMessage('Name and phone are required', 'error');
+            return;
+        }
+
+        const updateData = { full_name: name, phone: phone };
+        if (password) {
+            updateData.password = password;
+        }
+
+        try {
+            const response = await fetch(`${API_URL}/admin/users/${id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+                body: JSON.stringify(updateData)
+            });
+
+            if (!response.ok) throw new Error('Failed to update user');
+            
+            showMessage('User updated successfully', 'success');
+            closeEditUserModal();
+            await loadUsers();
+            updateStats();
+        } catch (error) {
+            showMessage('Error: ' + error.message, 'error');
+        }
+    }
+
+    function openEditStatusModal(orderId, currentStatus) {
+        document.getElementById('editOrderId').value = orderId;
+        document.getElementById('editOrderStatus').value = currentStatus;
+        document.getElementById('editOrderStatusModal').classList.add('show');
+    }
+
+    function closeEditStatusModal() {
+        document.getElementById('editOrderStatusModal').classList.remove('show');
+    }
+
+    async function saveOrderStatus(event) {
+        event.preventDefault();
+        const orderId = document.getElementById('editOrderId').value;
+        const orderStatus = document.getElementById('editOrderStatus').value;
+
+        try {
+            const response = await fetch(`${API_URL}/admin/orders/${orderId}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+                body: JSON.stringify({ order_status: orderStatus })
+            });
+
+            if (!response.ok) throw new Error('Failed to update order status');
+            
+            showMessage('Order status updated successfully', 'success');
+            closeEditStatusModal();
+            await loadOrders();
+            updateStats();
+        } catch (error) {
+            showMessage('Error: ' + error.message, 'error');
+        }
+    }
+
+    async function deleteUser(id) {
+        if (!confirm('Delete this user and all their data?')) return;
+
+        try {
+            const response = await fetch(`${API_URL}/admin/users/${id}`, {
+                method: 'DELETE',
+                credentials: 'include'
+            });
+
+            if (!response.ok) throw new Error('Failed to delete user');
+            
+            showMessage('User deleted successfully', 'success');
+            await loadUsers();
+            updateStats();
+        } catch (error) {
+            showMessage('Error: ' + error.message, 'error');
+        }
+    }
+
+    async function deleteOrder(id) {
+        if (!confirm('Delete this order?')) return;
+
+        try {
+            const response = await fetch(`${API_URL}/admin/orders/${id}`, {
+                method: 'DELETE',
+                credentials: 'include'
+            });
+
+            if (!response.ok) throw new Error('Failed to delete order');
+            
+            showMessage('Order deleted successfully', 'success');
+            await loadOrders();
+            updateStats();
+        } catch (error) {
+            showMessage('Error: ' + error.message, 'error');
+        }
+    }
+
+    async function deleteFeedback(id) {
+        if (!confirm('Delete this feedback?')) return;
+
+        try {
+            const response = await fetch(`${API_URL}/feedback/${id}`, {
+                method: 'DELETE',
+                credentials: 'include'
+            });
+
+            if (!response.ok) throw new Error('Failed to delete feedback');
+            
+            showMessage('Feedback deleted successfully', 'success');
+            await loadFeedback();
+            updateStats();
+        } catch (error) {
+            showMessage('Error: ' + error.message, 'error');
+        }
+    }
+
+    function updateStats() {
+        document.getElementById('totalOrders').textContent = allOrders.length;
+        document.getElementById('totalUsers').textContent = allUsers.length;
+        document.getElementById('totalRevenue').textContent = '₹' + allOrders.reduce((sum, order) => sum + parseFloat(order.total || 0), 0).toFixed(2);
+        const ratingCount = allFeedback.filter(item => hasRating(item)).length;
+        document.getElementById('totalFeedback').textContent = ratingCount;
+        const customerFeedbackCount = allFeedback.filter(item => hasCustomerFeedback(item)).length;
+        document.getElementById('totalCustomerFeedback').textContent = customerFeedbackCount;
+    }
+
+    function showMessage(message, type) {
+        const msgEl = document.getElementById('message');
+        msgEl.innerHTML = `<div class="message ${type}">${message}</div>`;
+        setTimeout(() => { msgEl.innerHTML = ''; }, 5000);
+    }
+
+    function logout() {
+        if (!confirm('Are you sure you want to logout?')) return;
+        fetch(`${API_URL}/logout`, { method: 'POST', credentials: 'include' })
+            .finally(() => { window.location.href = `${BASE_URL}/admin-login.html`; });
+    }
+</script>
+
+</body>
+</html>

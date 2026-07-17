@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legacy Spicy (Foodopia)</title>
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+            background: linear-gradient(135deg, #fce3ec, #e6f0ff, #eafce6);
+        }
+
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            object-fit: cover;
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100vh;
+            padding: 0 5%;
+            color: white;
+        }
+
+        .logo-section {
+            flex: 1;
+            text-align: right;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .logo {
+            max-width: 300px;
+            height: auto;
+            margin-bottom: 20px;
+            background: rgba(0, 0, 0, 0.35);
+            border-radius: 24px;
+            padding: 12px;
+            mix-blend-mode: multiply;
+            filter: brightness(0.88) contrast(1.1);
+        }
+
+        .text-section {
+            flex: 1;
+            text-align: left;
+            transform: translateY(-4%);
+        }
+
+        .title {
+            font-size: 4.5rem;
+            font-weight: bold;
+            margin: 0;
+            color: #ffffff;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+        }
+
+        .subtitle {
+            margin: 12px 0 0;
+            font-size: 1.4rem;
+            color: #f1f1f1;
+            text-align: center;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .highlight {
+            color: #ff8c00;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            margin: 10px 0 0;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            z-index: 0;
+        }
+    </style>
+</head>
+<body>
+    <video class="video-background" autoplay playsinline muted onerror="this.style.display='none'">
+        <source src="vedio.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <div class="overlay"></div>
+
+    <div class="content">
+        <div class="text-section">
+            <h1 class="title">Legacy <span class="highlight">Spicy</span></h1>
+        </div>
+        <div class="logo-section">
+            <img src="logo.png" alt="Legacy Spicy Logo" class="logo">
+        </div>
+    </div>
+
+    <script>
+        const video = document.querySelector('.video-background');
+
+        // Enable video sound on user interaction
+        document.addEventListener('click', async function() {
+            if (video) {
+                video.muted = false;
+                video.volume = 0.5; // Set volume to 50%
+                try {
+                    await video.play();
+                } catch (error) {
+                    console.log('Video play failed:', error);
+                }
+            }
+        }, { once: true });
+
+        // Redirect after video ends (after 6 seconds)
+        video.addEventListener('ended', function() {
+            window.location.href = 'login.html';
+        });
+    </script>
+</body>
+</html>
